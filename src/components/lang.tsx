@@ -27,6 +27,7 @@ export type Copy = {
   footerCopyright: string; footerSlogan: string; footerBackTop: string;
   footerBio: string; footerMusic: string; footerGallery: string; footerPress: string; footerBooking: string;
   footerPlatforms: string; footerYouTube: string;
+  nowPlaying: string;
   errRetry: string; errSend: string;
 };
 
@@ -77,6 +78,7 @@ export const copy: Record<Lang, Copy> = {
     footerBackTop: "RETOUR EN HAUT ↑",
     footerBio: "BIO", footerMusic: "MUSIQUE", footerGallery: "GALERIE", footerPress: "PRESSE", footerBooking: "BOOKING",
     footerPlatforms: "Plateformes", footerYouTube: "YouTube",
+    nowPlaying: "En cours",
     errRetry: "Vérifiez votre adresse et réessayez.", errSend: "Envoi impossible. Réessayez.",
   },
   en: {
@@ -125,6 +127,7 @@ export const copy: Record<Lang, Copy> = {
     footerBackTop: "BACK TO TOP ↑",
     footerBio: "BIO", footerMusic: "MUSIC", footerGallery: "GALLERY", footerPress: "PRESS", footerBooking: "BOOKING",
     footerPlatforms: "Platforms", footerYouTube: "YouTube",
+    nowPlaying: "Now playing",
     errRetry: "Check your address and try again.", errSend: "Could not send. Try again.",
   },
 };

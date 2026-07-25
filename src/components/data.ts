@@ -13,6 +13,15 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    title: "Habibi / Princes de la ville",
+    date: "FEAT. Cml Blazing & Zulzo · 2026",
+    tone: "silver",
+    status: "OUT NOW",
+    spotify: "https://open.spotify.com/track/7nh50kzl2p1OUzx8onxdSU",
+    apple: "https://music.apple.com/bj/album/habibi-princes-de-la-ville-feat-cml-blazing-zulzo-single/6787277839?l=fr-FR",
+    youtube: "https://youtu.be/j-TE9vClO7c",
+  },
+  {
     title: "FLIP FLAP",
     date: "SINGLE · 2026",
     tone: "red",
@@ -64,6 +73,7 @@ export const social = {
 export type Video = { title: string; youtubeId: string };
 
 export const videos: Video[] = [
+  { title: "Habibi / Princes de la ville", youtubeId: "j-TE9vClO7c" },
   { title: "FLIP FLAP", youtubeId: "Nqxhg-oOw7M" },
   { title: "JSL3KIP 1", youtubeId: "VY1FnTEN9z0" },
   { title: "KICHTA", youtubeId: "LYl44nH3y4I" },
@@ -82,10 +92,10 @@ export const platformNames = [
 export const platformLinks: Record<string, string> = {
   Spotify: social.spotify,
   "Apple Music": social.apple,
-  Deezer: "https://www.deezer.com/fr/artist/gen3rvto",
+  Deezer: "https://deezer.com/fr/artist/0frrK6SVY9FkZhvaJYnHJU",
   "YouTube Music": social.youtube,
-  Boomplay: "https://www.boomplay.com/search/gen3rvto",
-  Audiomack: "https://audiomack.com/gen3rvto",
+  Boomplay: "https://boomplay.com/artists/gen3rvto",
+  Audiomack: "https://audiomack.com/jerry_hertley",
   SoundCloud: "https://soundcloud.com/gen3rvto",
   YouTube: social.youtube,
 };

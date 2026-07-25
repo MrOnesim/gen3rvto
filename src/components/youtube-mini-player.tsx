@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLang } from "./lang";
 
 type YTPlayer = {
   loadVideoById: (id: string, startSeconds?: number) => void;
@@ -50,6 +51,7 @@ export function YouTubeMiniPlayer({ tracks }: { tracks: { id: string; title: str
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
+  const { t } = useLang();
 
   const current = tracks[index];
 
@@ -145,7 +147,7 @@ export function YouTubeMiniPlayer({ tracks }: { tracks: { id: string; title: str
           <span className={`w-[8px] h-[8px] rounded-full bg-brand ${playing && !muted ? "animate-pulse" : ""}`} />
         </span>
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="text-[7px] tracking-[2px] text-brand uppercase">Now Playing · {index + 1}/{tracks.length}</p>
+          <p className="text-[7px] tracking-[2px] text-brand uppercase">{t.nowPlaying} · {index + 1}/{tracks.length}</p>
           <p className="text-[12px] text-white truncate">{current.title}</p>
         </div>
 
