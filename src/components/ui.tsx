@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 export const btnPrimary =
-  "inline-flex items-center justify-center gap-3 h-12 px-6 bg-brand text-white uppercase text-[11px] font-extrabold tracking-[1.5px] transition-all duration-200 hover:bg-white hover:text-[#111] hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-default";
+  "inline-flex items-center justify-center gap-3 h-12 px-6 bg-brand-surface text-white uppercase text-[11px] font-extrabold tracking-[1.5px] transition-all duration-200 hover:bg-white hover:text-[#111] hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-default";
 
 export const sectionPad = "px-[8vw] py-[85px] md:py-[120px] relative";
 
@@ -11,16 +11,16 @@ export const displayH2 =
 
 export function Logo({ className = "", href = "/" }: { className?: string; href?: string }) {
   return (
-    <Link href={href} aria-label="GEN3RVTO — accueil" className={`font-black italic text-[23px] tracking-[-1.5px] leading-[0.75] ${className}`}>
+    <Link href={href} className={`font-black italic text-[23px] tracking-[-1.5px] leading-[0.75] ${className}`}>
       <span className="text-brand">GEN3</span>RVTO
       <small className="block text-[#aaa] text-[9px] tracking-[5px] text-right mt-[7px]">3KIP</small>
     </Link>
   );
 }
 
-export function Eyebrow({ children, red = false, line = false, className = "" }: { children: ReactNode; red?: boolean; line?: boolean; className?: string }) {
+export function Eyebrow({ children, red = false, line = false, onLight = false, className = "" }: { children: ReactNode; red?: boolean; line?: boolean; onLight?: boolean; className?: string }) {
   return (
-    <p className={`flex items-center gap-3 uppercase text-[12px] tracking-[3px] font-bold ${red ? "text-brand" : "text-[#bcbcbc]"} ${className}`}>
+    <p className={`flex items-center gap-3 uppercase text-[12px] tracking-[3px] font-bold ${red ? (onLight ? "text-brand-ink" : "text-brand") : "text-[#bcbcbc]"} ${className}`}>
       {line && <span className="inline-block w-[27px] h-px bg-brand" />}
       {children}
     </p>

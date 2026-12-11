@@ -26,7 +26,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
           className="absolute inset-0 w-full h-full bg-cover bg-center grid place-items-center group"
           style={{ backgroundImage: `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)` }}
         >
-          <span className="w-14 h-14 rounded-full bg-brand text-white grid place-items-center transition-transform group-hover:scale-110">
+          <span className="w-14 h-14 rounded-full bg-brand-surface text-white grid place-items-center transition-transform group-hover:scale-110">
             <Play fill="currentColor" size={22} />
           </span>
         </button>

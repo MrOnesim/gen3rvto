@@ -56,33 +56,38 @@ export function MusiquePageContent({ t, lang }: { t: Copy; lang: Lang }) {
       <section id="music" className="bg-[#f0efeb] text-[#0a0a0a] px-5 md:px-[8vw] pt-[110px] md:pt-[150px] pb-[85px] md:pb-[120px]">
         <div className="flex items-end justify-between mb-[55px]">
           <div>
-            <Eyebrow red>{t.musicEyebrow}</Eyebrow>
+            <Eyebrow red onLight>{t.musicEyebrow}</Eyebrow>
             <h2 className="font-display uppercase font-normal text-[clamp(48px,6vw,92px)] leading-[0.95] tracking-[-2px] mt-[18px]">{t.musicTitle}</h2>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[22px]">
           {releases.map((r, i) => (
-            <Reveal as="article" key={r.title} delay={i * 90}>
+            <Reveal as="article" key={r.title} delay={i * 90} className="relative">
               <Link href={`${prefix}/musique/${r.slug}`} aria-label={`${r.title} — détails`} className="block overflow-hidden group">
                 <div className="transition-transform duration-500 group-hover:scale-[1.03]">
                   <CoverArt title={r.title} i={i} tone={r.tone} />
                 </div>
               </Link>
+              {i === 0 && (
+                <span className="pointer-events-none absolute right-3 top-3 z-[3] bg-brand-surface px-[10px] py-[5px] text-[10px] font-bold tracking-[1.5px] text-white uppercase">
+                  {lang === "fr" ? "Nouveau" : "New"}
+                </span>
+              )}
               <div className="flex justify-between items-center pt-[17px]">
                 <div>
-                  <span className="text-[10px] text-brand tracking-[1.5px]">{r.status}</span>
+                  <span className="text-[10px] text-brand-ink tracking-[1.5px]">{r.status}</span>
                   <h3 className="text-[16px] my-[5px]">
                     <Link href={`${prefix}/musique/${r.slug}`} className="hover:text-brand">{r.title}</Link>
                   </h3>
-                  <p className="text-[11px] text-[#b3b3b3] m-0 tracking-[1px]">{r.date}</p>
+                  <p className="text-[11px] text-[#525252] m-0 tracking-[1px]">{r.date}</p>
                   <div className="flex gap-[14px] mt-[10px]">
-                    <a href={r.spotify} target="_blank" rel="noopener noreferrer" className="text-[11px] tracking-[1px] uppercase text-[#9a9a9a] border-b border-[#ccc] pb-[3px] hover:text-brand hover:border-brand">Spotify</a>
-                    <a href={r.apple} target="_blank" rel="noopener noreferrer" className="text-[11px] tracking-[1px] uppercase text-[#9a9a9a] border-b border-[#ccc] pb-[3px] hover:text-brand hover:border-brand">Apple</a>
-                    {r.youtube && <a href={r.youtube} target="_blank" rel="noopener noreferrer" className="text-[11px] tracking-[1px] uppercase text-[#9a9a9a] border-b border-[#ccc] pb-[3px] hover:text-brand hover:border-brand">YouTube</a>}
+                    <a href={r.spotify} target="_blank" rel="noopener noreferrer" className="text-[11px] tracking-[1px] uppercase text-[#525252] border-b border-[#ccc] pb-[3px] hover:text-brand hover:border-brand">Spotify</a>
+                    <a href={r.apple} target="_blank" rel="noopener noreferrer" className="text-[11px] tracking-[1px] uppercase text-[#525252] border-b border-[#ccc] pb-[3px] hover:text-brand hover:border-brand">Apple</a>
+                    {r.youtube && <a href={r.youtube} target="_blank" rel="noopener noreferrer" className="text-[11px] tracking-[1px] uppercase text-[#525252] border-b border-[#ccc] pb-[3px] hover:text-brand hover:border-brand">YouTube</a>}
                   </div>
                 </div>
-                <a href={r.spotify} target="_blank" rel="noopener noreferrer" aria-label={`Écouter ${r.title}`} className="w-10 h-10 shrink-0 rounded-full border border-[#aaa] grid place-items-center transition-colors hover:bg-brand hover:border-brand hover:text-white">
+                <a href={r.spotify} target="_blank" rel="noopener noreferrer" aria-label={`Écouter ${r.title}`} className="w-10 h-10 shrink-0 rounded-full border border-[#aaa] grid place-items-center transition-colors hover:bg-brand-surface hover:border-brand hover:text-white">
                   <Play size={18} fill="currentColor" />
                 </a>
               </div>
@@ -103,7 +108,7 @@ export function MusiquePageContent({ t, lang }: { t: Copy; lang: Lang }) {
         <Reveal as="figure" className="m-0">
           <YouTubeEmbed id={videos[0].youtubeId} title={`GEN3RVTO — ${videos[0].title}`} />
           <figcaption className="flex items-center gap-[13px] mt-4">
-            <span className="bg-brand px-[10px] py-[6px] text-[10px] tracking-[2px]">OFFICIAL VIDEO</span>
+            <span className="bg-brand-surface px-[10px] py-[6px] text-[10px] tracking-[2px]">OFFICIAL VIDEO</span>
             <span className="font-display text-[22px] tracking-[1px]">{videos[0].title}</span>
           </figcaption>
         </Reveal>

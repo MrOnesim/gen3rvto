@@ -62,7 +62,7 @@ export function GaleriePageContent({ t, lang }: { t: Copy; lang: Lang }) {
       {/* ===== PRESS ===== */}
       <section id="press" className="bg-[#e8e6e0] text-[#111] px-5 md:px-[8vw] py-[85px] md:py-[120px]">
         <div className="mb-[55px]">
-          <Eyebrow red>{t.pressEyebrow}</Eyebrow>
+          <Eyebrow red onLight>{t.pressEyebrow}</Eyebrow>
           <h2 className="font-display uppercase font-normal text-[clamp(48px,6vw,92px)] leading-[0.95] tracking-[-2px] mt-[18px]">{t.pressTitle}</h2>
         </div>
 
@@ -73,11 +73,11 @@ export function GaleriePageContent({ t, lang }: { t: Copy; lang: Lang }) {
                 <Image src="/images/gen3rvto-leather.jpg" alt="Portrait presse GEN3RVTO" fill sizes="(max-width: 760px) 100vw, 50vw" className="object-cover grayscale" />
               </div>
               <div>
-                <span className="text-[10px] tracking-[2px] text-brand font-extrabold">PORTRAIT · 2026</span>
+                <span className="text-[10px] tracking-[2px] text-brand-ink font-extrabold">PORTRAIT · 2026</span>
                 <h3 className="font-display uppercase font-normal text-[30px] md:text-[35px] leading-none my-[18px]">
                   {lang === "fr" ? "GEN3RVTO, une vision née à Cotonou" : "GEN3RVTO, a vision born in Cotonou"}
                 </h3>
-                <p className="text-[12px] leading-[1.7] text-[#a1a1a1]">
+                <p className="text-[14px] leading-[1.65] text-[#525252]">
                   {lang === "fr"
                     ? "Trap, mélodie et force du collectif : découvrez l'univers qui donne vie au mouvement 3KIP."
                     : "Trap, melody and collective strength: discover the world behind the 3KIP movement."}
@@ -89,17 +89,17 @@ export function GaleriePageContent({ t, lang }: { t: Copy; lang: Lang }) {
           <Reveal delay={90}>
             <div className="border-t border-[#bbb]">
               <article className="min-h-[120px] border-b border-[#bbb] grid grid-cols-[1fr_auto] content-center relative">
-                <span className="text-[10px] tracking-[2px] text-brand font-extrabold">RELEASE · 2026</span>
+                <span className="text-[10px] tracking-[2px] text-brand-ink font-extrabold">RELEASE · 2026</span>
                 <h3 className="font-display uppercase font-normal text-[21px] mt-[10px]">Kichta — {lang === "fr" ? "le premier chapitre" : "the first chapter"}</h3>
                 <ChevronRight className="col-start-2 row-span-2" />
               </article>
               <article className="min-h-[120px] border-b border-[#bbb] grid grid-cols-[1fr_auto] content-center relative">
-                <span className="text-[10px] tracking-[2px] text-brand font-extrabold">RELEASE · 2026</span>
+                <span className="text-[10px] tracking-[2px] text-brand-ink font-extrabold">RELEASE · 2026</span>
                 <h3 className="font-display uppercase font-normal text-[21px] mt-[10px]">{latestRelease.title} — {lang === "fr" ? "dernière sortie" : "latest release"}</h3>
                 <ChevronRight className="col-start-2 row-span-2" />
               </article>
               <article className="min-h-[120px] border-b border-[#bbb] grid grid-cols-[1fr_auto] content-center relative">
-                <span className="text-[10px] tracking-[2px] text-brand font-extrabold">MEDIA</span>
+                <span className="text-[10px] tracking-[2px] text-brand-ink font-extrabold">MEDIA</span>
                 <h3 className="font-display uppercase font-normal text-[21px] mt-[10px]">Press kit / EPK</h3>
                 <small className="absolute right-0 top-1/2 text-[10px] p-[6px] bg-[#111] text-white">{lang === "fr" ? "EN PRÉPARATION" : "IN PROGRESS"}</small>
               </article>

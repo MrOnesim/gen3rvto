@@ -33,10 +33,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr">
       <body>
-        <script dangerouslySetInnerHTML={{ __html: "if(location.pathname.startsWith('/en'))document.documentElement.lang='en';" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');if(location.pathname.startsWith('/en'))document.documentElement.lang='en';" }} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-brand focus:px-4 focus:py-2 focus:text-[12px] focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-brand-surface focus:px-4 focus:py-2 focus:text-[12px] focus:text-white"
         >
           Aller au contenu
         </a>

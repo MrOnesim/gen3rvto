@@ -11,12 +11,14 @@ import { social } from "../data";
 type FormState = "idle" | "loading" | "success" | "error";
 
 const inputClass =
-  "block w-full border-0 border-b border-[#383838] bg-transparent text-white py-[10px] outline-none resize-y focus:border-brand";
-const labelClass = "text-[11px] tracking-[1.4px] text-[#c9c9c9] uppercase";
+  "block w-full border border-[#383838] bg-[#151515] text-white px-3 py-[11px] text-[14px] outline-none resize-y placeholder:text-[#777] focus:border-brand focus:ring-1 focus:ring-brand/40";
+const labelClass = "text-[11px] tracking-[1.2px] text-[#cfcfcf] uppercase";
 
 export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
   const [bookingState, setBookingState] = useState<FormState>("idle");
   const [contactState, setContactState] = useState<FormState>("idle");
+  const [bookingError, setBookingError] = useState<string | null>(null);
+  const [contactError, setContactError] = useState<string | null>(null);
 
   // Champ invisible pour piéger les bots (envoyé au serveur, jamais visible par les humains).
   const honeypot = (
@@ -30,9 +32,15 @@ export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
     />
   );
 
-  async function submit(e: FormEvent<HTMLFormElement>, type: string, setState: (s: FormState) => void) {
+  async function submit(
+    e: FormEvent<HTMLFormElement>,
+    type: string,
+    setState: (s: FormState) => void,
+    setError: (message: string | null) => void
+  ) {
     e.preventDefault();
     setState("loading");
+    setError(null);
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form));
     try {
@@ -41,10 +49,13 @@ export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, type }),
       });
+      const payload = (await res.json().catch(() => ({}))) as { error?: string };
       setState(res.ok ? "success" : "error");
+      setError(res.ok ? null : (payload.error ?? (lang === "fr" ? "Une erreur est survenue. Réessayez." : "Something went wrong. Try again.")));
       if (res.ok) form.reset();
     } catch {
       setState("error");
+      setError(lang === "fr" ? "Envoi impossible. Réessayez." : "Could not send. Try again.");
     }
   }
 
@@ -63,7 +74,7 @@ export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
             <CalendarDays className="text-brand w-[30px] h-[30px]" />
             <div className="flex-1">
               <h3 className="m-0 mb-[7px] text-[15px] uppercase">{t.noEvents}</h3>
-              <p className="text-[#b3b3b3] text-[12px] m-0">{t.eventBody}</p>
+              <p className="text-[#c9c9c9] text-[14px] m-0">{t.eventBody}</p>
             </div>
             <a href="#newsletter" className="text-[11px] tracking-[2px] flex gap-[12px]">
               NEWSLETTER
@@ -93,13 +104,19 @@ export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
           </div>
         </div>
         <Reveal className="text-center md:text-left">
-          <Eyebrow red className="justify-center md:justify-start">{t.shop}</Eyebrow>
+          <Eyebrow red onLight className="justify-center md:justify-start">{t.shop}</Eyebrow>
           <h2 className="font-display uppercase font-normal text-[clamp(48px,6vw,92px)] leading-[0.95] tracking-[-2px] my-[25px_0_32px]">{t.shopTitle}</h2>
-          <p className="text-[#a1a1a1] tracking-[1px]">{t.shopCta}</p>
-          <span className="inline-flex gap-[10px] items-center bg-[#111] text-white text-[11px] tracking-[1.5px] uppercase px-[17px] py-[13px] mt-[25px]">
-            <Sparkles size={15} />
-            {t.soon}
-          </span>
+          <p className="text-[14px] text-[#525252] tracking-[1px]">{t.shopCta}</p>
+          <div className="flex flex-wrap items-center gap-[14px] mt-[25px]">
+            <span className="inline-flex gap-[10px] items-center bg-[#111] text-white text-[11px] tracking-[1.5px] uppercase px-[17px] py-[13px]">
+              <Sparkles size={15} />
+              {t.soon}
+            </span>
+            <a href="#newsletter" className="inline-flex items-center gap-[10px] border-b border-[#555] pb-[10px] text-[11px] uppercase tracking-[1.5px] hover:border-brand hover:text-brand">
+              {t.notifyMe}
+              <ArrowRight size={16} />
+            </a>
+          </div>
         </Reveal>
       </section>
 
@@ -130,7 +147,7 @@ export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
           </span>
         </Reveal>
 
-        <form className="bg-[#111] p-6 md:p-[42px]" onSubmit={(e) => submit(e, "booking", setBookingState)}>
+        <form className="bg-[#111] p-6 md:p-[42px]" onSubmit={(e) => submit(e, "booking", setBookingState, setBookingError)}>
           {honeypot}
           <h3 className="uppercase font-display text-[28px] tracking-[1px] m-0 mb-[30px]">{lang === "fr" ? "Demande de booking" : "Booking request"}</h3>
           <div className="grid md:grid-cols-2 gap-[22px_18px]">
@@ -146,7 +163,7 @@ export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
             <Send size={16} />
           </button>
           {bookingState === "success" && <p role="status" aria-live="polite" className="flex items-center gap-2 text-[12px] mt-[15px] text-[#60b879]"><Check className="w-[15px]" />{t.sent}</p>}
-          {bookingState === "error" && <p role="status" aria-live="polite" className="text-[12px] mt-[15px] text-[#ff5a5a]">{lang === "fr" ? "Une erreur est survenue. Réessayez." : "An error occurred. Try again."}</p>}
+          {bookingState === "error" && <p role="status" aria-live="polite" className="text-[12px] mt-[15px] text-[#ff5a5a]">{bookingError}</p>}
         </form>
       </section>
 
@@ -155,7 +172,7 @@ export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
         <Reveal>
           <Eyebrow red>{t.faqEyebrow}</Eyebrow>
           <h2 className="font-display uppercase font-normal text-[clamp(48px,6vw,92px)] leading-[0.95] tracking-[-2px] my-[25px_0_32px]">{t.faqTitle}</h2>
-          <p className="text-[#b3b3b3] text-[13px] leading-[1.7]">{t.faqSub}</p>
+          <p className="text-[#b3b3b3] text-[14px] leading-[1.65]">{t.faqSub}</p>
         </Reveal>
         <Reveal delay={90}>
           <div className="border-t border-[#333]">
@@ -177,9 +194,9 @@ export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
         <Reveal>
           <Eyebrow red>{t.contactEyebrow}</Eyebrow>
           <h2 className="font-display uppercase font-normal text-[clamp(48px,6vw,92px)] leading-[0.95] tracking-[-2px] my-[25px_0_32px]">{t.contactTitle}</h2>
-          <p className="text-[#b3b3b3] text-[13px] leading-[1.7]">{t.contactBody}</p>
+          <p className="text-[#b3b3b3] text-[14px] leading-[1.65]">{t.contactBody}</p>
         </Reveal>
-        <form className="grid md:grid-cols-2 gap-[25px_18px]" onSubmit={(e) => submit(e, "contact", setContactState)}>
+        <form className="grid md:grid-cols-2 gap-[25px_18px]" onSubmit={(e) => submit(e, "contact", setContactState, setContactError)}>
           {honeypot}
           <label className={labelClass}>{t.name}<input name="name" required className={inputClass} /></label>
           <label className={labelClass}>{t.email}<input name="email" type="email" required className={inputClass} /></label>
@@ -189,7 +206,7 @@ export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
             <ArrowRight />
           </button>
           {contactState === "success" && <p role="status" aria-live="polite" className="md:col-span-2 flex items-center gap-2 text-[12px] text-[#60b879]"><Check className="w-[15px]" />{t.sent}</p>}
-          {contactState === "error" && <p role="status" aria-live="polite" className="md:col-span-2 text-[12px] text-[#ff5a5a]">{t.errSend}</p>}
+          {contactState === "error" && <p role="status" aria-live="polite" className="md:col-span-2 text-[12px] text-[#ff5a5a]">{contactError}</p>}
         </form>
       </section>
     </main>

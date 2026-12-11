@@ -154,20 +154,23 @@ export function YouTubeMiniPlayer({ tracks }: { tracks: { id: string; title: str
   if (hidden) return null;
 
   return (
-    <div className="fixed z-30 left-0 right-0 bottom-0 md:left-auto md:right-4 md:bottom-4 md:w-[340px] bg-[#0b0b0b]/95 backdrop-blur-md border border-[#222] md:rounded-xl overflow-hidden">
+    <div className="fixed z-30 left-0 right-0 bottom-0 md:left-auto md:right-4 md:bottom-4 md:w-[340px] bg-[#0b0b0b]/95 backdrop-blur-md border border-[#222] md:rounded-xl overflow-hidden pb-[env(safe-area-inset-bottom)] md:pb-0">
       <div className="h-[3px] bg-[#1c1c1c]">
         <div className="h-full bg-brand transition-[width] duration-500" style={{ width: `${Math.min(100, progress * 100)}%` }} />
       </div>
       <div className="flex items-center gap-[10px] px-3 py-[10px]">
-        <span className="shrink-0 w-[30px] h-[30px] rounded grid place-items-center bg-brand/15">
-          <span className={`w-[8px] h-[8px] rounded-full bg-brand ${playing && !muted ? "animate-pulse" : ""}`} />
+        <span
+          className="shrink-0 w-9 h-9 rounded bg-cover bg-center bg-brand/15 grid place-items-center"
+          style={{ backgroundImage: `url(https://i.ytimg.com/vi/${current?.id}/default.jpg)` }}
+        >
+          <span className={`w-[8px] h-[8px] rounded-full bg-brand shadow-[0_0_0_2px_#000] ${playing && !muted ? "animate-pulse" : ""}`} />
         </span>
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="text-[10px] tracking-[2px] text-brand uppercase">{t.nowPlaying} · {index + 1}/{tracks.length}</p>
+          <p className="truncate text-[10px] tracking-[1px] text-brand uppercase">{playing || ready ? t.nowPlaying : t.playerReady} · {index + 1}/{tracks.length}</p>
           <p className="text-[12px] text-white truncate">{current?.title}</p>
         </div>
 
-        <button onClick={togglePlay} aria-label={playing ? "Pause" : "Lecture"} className="shrink-0 w-9 h-9 grid place-items-center bg-white text-[#111] rounded-full hover:bg-brand hover:text-white transition-colors">
+        <button onClick={togglePlay} aria-label={playing ? "Pause" : "Lecture"} className="shrink-0 w-9 h-9 grid place-items-center bg-white text-[#111] rounded-full hover:bg-brand-surface hover:text-white transition-colors">
           {playing ? (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
           ) : (

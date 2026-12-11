@@ -34,14 +34,14 @@ export function Newsletter() {
   }
 
   return (
-    <section id="newsletter" className="bg-brand px-5 md:px-[8vw] py-[45px] md:py-[55px] flex flex-col md:flex-row md:items-center md:justify-between gap-[30px] md:gap-[50px]">
-      <div className="grid grid-cols-[auto_1fr] gap-x-5 items-center">
+    <section id="newsletter" className="bg-brand-surface px-5 md:px-[8vw] py-[45px] md:py-[55px] flex flex-col md:flex-row md:items-center md:justify-between gap-[30px] md:gap-[50px]">
+      <div className="grid grid-cols-[auto_1fr] gap-x-5 items-center md:w-[40%]">
         <Zap fill="currentColor" className="row-span-2 w-[34px] h-[34px]" />
-        <h2 className="font-display text-[34px] md:text-[40px] uppercase m-0 tracking-[-1px]">{t.newsletter}</h2>
+        <h2 className="font-display text-[34px] md:text-[44px] uppercase m-0 tracking-[-1px]">{t.newsletter}</h2>
         <p className="m-0 mt-1 text-[11px]">{t.newsletterBody}</p>
       </div>
-      <div className="w-full md:w-auto">
-        <form onSubmit={submit} className="w-full md:w-[min(450px,42vw)]">
+      <div className="w-full md:w-[55%]">
+        <form onSubmit={submit} className="w-full">
           <input
             type="text"
             name="website"
@@ -56,15 +56,15 @@ export function Newsletter() {
               type="email"
               required
               placeholder={t.emailPlaceholder}
-              className="flex-1 bg-transparent border-0 text-white outline-none py-[13px] px-[2px] text-[12px] placeholder:text-[#ffd0d0]"
+              className="flex-1 bg-transparent border-0 text-white outline-none py-[13px] px-[2px] text-[14px] placeholder:text-[#ffd0d0]"
             />
             <button type="submit" disabled={state === "loading"} className="bg-white text-[#111] px-[18px] flex items-center gap-[10px] disabled:opacity-70">
               {state === "success" ? <Check className="w-4" /> : <ArrowRight className="w-4" />}
               <span className="text-[11px] uppercase tracking-[1px]">{state === "success" ? "OK" : t.subscribe}</span>
             </button>
           </div>
-          <label className="flex items-start gap-[10px] mt-3 text-[11px] leading-[1.5] text-white/90 cursor-pointer">
-            <input type="checkbox" name="consent" required className="mt-[3px] w-4 h-4 accent-[#5f0909]" />
+          <label className="flex items-start gap-[10px] mt-3 text-[12px] leading-[1.5] text-white cursor-pointer">
+            <input type="checkbox" name="consent" required className="mt-[2px] w-[18px] h-[18px] accent-[#111]" />
             <span>{t.consent}</span>
           </label>
           <p role="status" aria-live="polite" className={`mt-2 text-[11px] text-[#fff5f5] ${state === "error" || state === "success" ? "" : "sr-only"}`}>

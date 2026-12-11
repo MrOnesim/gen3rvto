@@ -33,19 +33,19 @@ export function HomePageContent({ t, lang }: { t: Copy; lang: Lang }) {
                     className="absolute inset-0"
                     style={{
                         background:
-                            "linear-gradient(90deg, #050505 2%, #050505b8 27%, transparent 58%, #05050559), linear-gradient(0deg, #050505 0%, transparent 27%)",
+                            "linear-gradient(90deg, #050505 2%, #050505cc 27%, #05050580 58%, transparent 88%), linear-gradient(0deg, #050505 0%, transparent 27%)",
                     }}
                 />
                 <div className="absolute inset-0 z-[2] opacity-[0.16] noise" />
 
                 <div className="absolute z-[4] left-6 md:left-[9.2vw] top-[48%] md:top-1/2 -translate-y-[44%]">
                     <Eyebrow line>{t.heroTag}</Eyebrow>
-                    <h1 className="font-display font-black uppercase text-[clamp(80px,14vw,210px)] leading-[0.68] tracking-[-8px] my-[35px] md:my-[45px_0_36px]">
+                    <h1 className="font-display font-black uppercase text-[clamp(72px,12vw,190px)] leading-[0.7] tracking-[-6px] my-[30px] md:my-[38px_0_30px]">
                         GEN3
                         <br />
                         <i
-                            className="not-italic text-transparent ml-12 md:ml-[13vw]"
-                            style={{ WebkitTextStroke: "1px #eee" }}
+                            className="not-italic text-transparent ml-10 md:ml-[8vw]"
+                            style={{ WebkitTextStroke: "2px #eee", textShadow: "0 4px 30px #0009" }}
                         >
                             RVTO
                         </i>
@@ -72,7 +72,7 @@ export function HomePageContent({ t, lang }: { t: Copy; lang: Lang }) {
                     </div>
                 </div>
 
-                <div className="absolute z-[3] right-[2vw] bottom-5 font-display text-[20vw] tracking-[-1vw] text-white/[0.03] leading-none pointer-events-none select-none">
+                <div aria-hidden="true" className="absolute z-[3] right-[2vw] bottom-5 font-display text-[20vw] tracking-[-1vw] text-white/[0.03] leading-none pointer-events-none select-none">
                     3KIP
                 </div>
 
@@ -215,7 +215,7 @@ export function HomePageContent({ t, lang }: { t: Copy; lang: Lang }) {
                         className="object-cover object-top grayscale"
                     />
                     <span className="absolute -z-10 inset-0 border border-white/[0.11] translate-x-[18px] translate-y-[18px]" />
-                    <span className="absolute bottom-5 -left-[29px] [writing-mode:vertical-rl] bg-brand px-[9px] py-[15px] text-[10px] tracking-[2px]">
+                    <span className="absolute bottom-5 -left-[29px] [writing-mode:vertical-rl] bg-brand-surface px-[9px] py-[15px] text-[10px] tracking-[2px]">
                         COTONOU / BJ
                     </span>
                 </div>
@@ -246,11 +246,9 @@ export function HomePageContent({ t, lang }: { t: Copy; lang: Lang }) {
             {/* ===== MOVEMENT ===== */}
             <section
                 id="movement"
-                className="relative min-h-[580px] grid place-items-center text-center bg-brand text-white isolate overflow-hidden px-5"
+                className="relative min-h-[580px] grid place-items-center text-center bg-brand-surface text-white isolate overflow-hidden px-5"
             >
-                <div className="absolute -z-10 font-display text-[38vw] text-black/10 tracking-[-2vw] leading-none select-none">
-                    3KIP
-                </div>
+                <div aria-hidden="true" className="watermark-3kip absolute -z-10 inset-0 select-none" />
                 <div className="max-w-[700px]">
                     <Eyebrow className="justify-center !text-white">
                         {t.movementEyebrow}
@@ -258,7 +256,7 @@ export function HomePageContent({ t, lang }: { t: Copy; lang: Lang }) {
                     <h2 className="font-display uppercase text-[clamp(65px,10vw,125px)] leading-[0.78] tracking-[-4px] my-[35px]">
                         {t.movement}
                     </h2>
-                    <p className="max-w-[520px] mx-auto leading-[1.7] text-[14px]">
+                    <p className="relative z-10 max-w-[520px] mx-auto leading-[1.7] text-[14px]">
                         {t.movementBody}
                     </p>
                     <div className="flex justify-center gap-5 md:gap-[60px] mt-[50px]">
