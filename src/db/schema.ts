@@ -4,6 +4,9 @@ export const newsletterSubscribers = pgTable("newsletter_subscribers", {
   id: serial("id").primaryKey(),
   email: varchar("email", { length: 320 }).notNull().unique(),
   locale: varchar("locale", { length: 5 }).notNull().default("fr"),
+  confirmationToken: varchar("confirmation_token", { length: 64 }),
+  confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+  consentAt: timestamp("consent_at", { withTimezone: true }).notNull().defaultNow(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
-import { AppleMusicIcon, SpotifyIcon, YouTubeIcon } from "./brands";
+import type { CSSProperties, ReactNode } from "react";
+import { AppleMusicIcon, AudiomackIcon, BoomplayIcon, DeezerIcon, SoundCloudIcon, SpotifyIcon, YouTubeIcon } from "./brands";
 
 export type Release = {
+  slug: string;
   title: string;
   date: string;
   tone: "silver" | "red" | "dark";
@@ -13,6 +14,7 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    slug: "habibi-princes-de-la-ville",
     title: "Habibi / Princes de la ville",
     date: "FEAT. Cml Blazing & Zulzo · 2026",
     tone: "silver",
@@ -22,6 +24,7 @@ export const releases: Release[] = [
     youtube: "https://youtu.be/j-TE9vClO7c",
   },
   {
+    slug: "flip-flap",
     title: "FLIP FLAP",
     date: "SINGLE · 2026",
     tone: "red",
@@ -31,6 +34,7 @@ export const releases: Release[] = [
     youtube: "https://youtu.be/Nqxhg-oOw7M",
   },
   {
+    slug: "kichta",
     title: "KICHTA",
     date: "SINGLE · 2026",
     tone: "silver",
@@ -40,6 +44,7 @@ export const releases: Release[] = [
     youtube: "https://youtu.be/LYl44nH3y4I",
   },
   {
+    slug: "jsl3kip-1",
     title: "JSL3KIP 1",
     date: "SINGLE · 2026",
     tone: "dark",
@@ -49,6 +54,7 @@ export const releases: Release[] = [
     youtube: "https://youtu.be/VY1FnTEN9z0",
   },
   {
+    slug: "ville-aka-boy",
     title: "VILLE AKA BOY",
     date: "AIFTÉ ft. GEN3RVTO",
     tone: "silver",
@@ -59,6 +65,16 @@ export const releases: Release[] = [
 ];
 
 export const latestRelease = releases[0];
+
+export function getRelease(slug: string): Release | undefined {
+  return releases.find((release) => release.slug === slug);
+}
+
+export const releaseTone: Record<Release["tone"], { style: CSSProperties; text: string }> = {
+  silver: { style: { background: "linear-gradient(145deg, #d0d0d0, #777 53%, #111)" }, text: "text-[#111]" },
+  red: { style: { background: "radial-gradient(circle at center, #f83333 0, #8e0808 35%, #110000 78%)" }, text: "text-white" },
+  dark: { style: { background: "repeating-linear-gradient(120deg, #0b0b0b 0, #0b0b0b 5px, #191919 6px, #191919 8px)" }, text: "text-[#ddd]" },
+};
 
 export const social = {
   spotify: "https://open.spotify.com/intl-fr/artist/0frrK6SVY9FkZhvaJYnHJU",
@@ -72,30 +88,22 @@ export const social = {
 
 export type Video = { title: string; youtubeId: string };
 
-export const videos: Video[] = [
-  { title: "Habibi / Princes de la ville", youtubeId: "j-TE9vClO7c" },
-  { title: "FLIP FLAP", youtubeId: "Nqxhg-oOw7M" },
-  { title: "JSL3KIP 1", youtubeId: "VY1FnTEN9z0" },
-  { title: "KICHTA", youtubeId: "LYl44nH3y4I" },
-];
+export function youtubeId(url?: string): string | undefined {
+  return url?.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/)?.[1];
+}
 
-export const platformNames = [
-  "Spotify",
-  "Apple Music",
-  "Deezer",
-  "YouTube Music",
-  "Boomplay",
-  "Audiomack",
-  "SoundCloud",
-];
+// Source unique : les vidéos découlent des sorties, plus de double saisi d'IDs.
+export const videos: Video[] = releases
+  .map((release) => ({ title: release.title, youtubeId: youtubeId(release.youtube) }))
+  .filter((video): video is Video => Boolean(video.youtubeId));
 
 export const platformLinks: Record<string, string> = {
   Spotify: social.spotify,
   "Apple Music": social.apple,
-  Deezer: "https://deezer.com/fr/artist/0frrK6SVY9FkZhvaJYnHJU",
-  "YouTube Music": social.youtube,
-  Boomplay: "https://boomplay.com/artists/gen3rvto",
-  Audiomack: "https://audiomack.com/jerry_hertley",
+  Deezer: "https://www.deezer.com/search/GEN3RVTO",
+  "YouTube Music": "https://music.youtube.com/search?q=GEN3RVTO",
+  Boomplay: "https://www.boomplay.com/search/GEN3RVTO",
+  Audiomack: "https://audiomack.com/search?q=GEN3RVTO",
   SoundCloud: "https://soundcloud.com/gen3rvto",
   YouTube: social.youtube,
 };
@@ -105,10 +113,29 @@ export type PlatformIcon = (props: { size?: number; className?: string }) => Rea
 export const platformIcons: Record<string, PlatformIcon> = {
   Spotify: SpotifyIcon,
   "Apple Music": AppleMusicIcon,
-  Deezer: SpotifyIcon,
+  Deezer: DeezerIcon,
   "YouTube Music": YouTubeIcon,
-  Boomplay: SpotifyIcon,
-  Audiomack: SpotifyIcon,
-  SoundCloud: SpotifyIcon,
+  Boomplay: BoomplayIcon,
+  Audiomack: AudiomackIcon,
+  SoundCloud: SoundCloudIcon,
   YouTube: YouTubeIcon,
 };
+
+export const galleryImages: Record<string, string> = {
+  night: "/images/gen3rvto-night.jpg",
+  portrait: "/images/gen3rvto-portrait.jpg",
+  mic: "/images/gen3rvto-mic.jpg",
+  live: "/images/gen3rvto-live.jpg",
+};
+
+export const archiveImages = [
+  "/images/WhatsApp Image 2026-07-13 at 10.28.10 (1).jpeg",
+  "/images/WhatsApp Image 2026-07-13 at 10.28.10.jpeg",
+  "/images/WhatsApp Image 2026-07-13 at 10.28.11 (1).jpeg",
+  "/images/WhatsApp Image 2026-07-13 at 10.28.11.jpeg",
+  "/images/WhatsApp Image 2026-07-13 at 10.28.12.jpeg",
+  "/images/WhatsApp Image 2026-07-13 at 10.28.13.jpeg",
+  "/images/WhatsApp Image 2026-07-13 at 10.28.14 (1).jpeg",
+  "/images/WhatsApp Image 2026-07-13 at 10.28.14.jpeg",
+  "/images/WhatsApp Image 2026-07-13 at 10.28.15.jpeg",
+];

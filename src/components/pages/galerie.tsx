@@ -1,21 +1,10 @@
-"use client";
-
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
-import { useLang } from "../lang";
+import type { Copy, Lang } from "@/lib/copy";
 import { Eyebrow } from "../ui";
 import { Reveal } from "../reveal";
-
-const galleryImages = [
-  "/images/gen3rvto-night.jpg",
-  "/images/gen3rvto-portrait.jpg",
-  "/images/gen3rvto-mic.jpg",
-  "/images/gen3rvto-live.jpg",
-];
-
-const dibiImages = [
-  "/images/gen3rvto-dibi-dobo.jpeg",
-];
+import { archiveImages, galleryImages, latestRelease } from "../data";
+import { LightboxGallery } from "../lightbox-gallery";
 
 const figureClass = [
   "col-span-2 md:col-span-1 md:row-span-2 h-[390px] md:h-auto",
@@ -24,11 +13,9 @@ const figureClass = [
   "col-span-2 md:col-start-2 md:col-span-2 h-[250px] md:h-auto",
 ];
 
-export function GaleriePageContent() {
-  const { t, lang } = useLang();
-
+export function GaleriePageContent({ t, lang }: { t: Copy; lang: Lang }) {
   return (
-    <main className="overflow-hidden">
+    <main id="main" className="overflow-hidden">
       {/* ===== GALLERY ===== */}
       <section id="gallery" className="bg-[#0a0a0a] px-5 md:px-[8vw] pt-[110px] md:pt-[150px] pb-[85px] md:pb-[120px]">
         <div className="flex items-end justify-between mb-[55px]">
@@ -36,26 +23,40 @@ export function GaleriePageContent() {
             <Eyebrow red>{t.galleryEyebrow}</Eyebrow>
             <h2 className="font-display uppercase font-normal text-[clamp(48px,6vw,92px)] leading-[0.95] tracking-[-2px] mt-[18px]">{t.galleryTitle}</h2>
           </div>
-          <span className="text-[8px] tracking-[3px] text-[#9a9a9a]">{t.galleryNote}</span>
+          <span className="text-[11px] tracking-[3px] text-[#9a9a9a]">{t.galleryNote}</span>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-[1.35fr_0.75fr_0.75fr] md:grid-rows-[300px_300px] gap-3">
           {t.galleryItems.map((item, idx) => (
-            <Reveal as="figure" key={item.label} delay={idx * 80} className={`relative m-0 overflow-hidden bg-[#111] group ${figureClass[idx]}`}>
+            <Reveal as="figure" key={item.id} delay={idx * 80} className={`relative m-0 overflow-hidden bg-[#111] group ${figureClass[idx]}`}>
               <Image
-                src={galleryImages[idx]}
+                src={galleryImages[item.id]}
                 alt={`GEN3RVTO - ${item.label}`}
                 fill
                 sizes={idx === 0 || idx === 3 ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 100vw, 25vw"}
                 className="object-cover grayscale transition duration-500 group-hover:grayscale-0 group-hover:scale-[1.025]"
               />
-              <figcaption className="absolute inset-x-0 bottom-0 pt-[35px] px-[18px] pb-4 text-[8px] tracking-[2px] flex justify-between" style={{ background: "linear-gradient(transparent, #000c)" }}>
+              <figcaption className="absolute inset-x-0 bottom-0 pt-[35px] px-[18px] pb-4 text-[11px] tracking-[2px] flex justify-between" style={{ background: "linear-gradient(transparent, #000c)" }}>
                 {item.label}
                 <span>{item.tag}</span>
               </figcaption>
             </Reveal>
           ))}
         </div>
+      </section>
+
+      {/* ===== ARCHIVES ===== */}
+      <section id="archives" className="bg-[#080808] px-5 md:px-[8vw] py-[85px] md:py-[120px]">
+        <div className="mb-[55px]">
+          <Eyebrow red>ARCHIVES</Eyebrow>
+          <h2 className="font-display uppercase font-normal text-[clamp(48px,6vw,92px)] leading-[0.95] tracking-[-2px] mt-[18px]">
+            {lang === "fr" ? "En coulisses." : "Behind the scenes."}
+          </h2>
+          <p className="text-[#b3b3b3] text-[12px] mt-4 max-w-[560px]">
+            {lang === "fr" ? "Studio, live et instants volés — cliquez sur une photo pour l'agrandir." : "Studio, live and candid moments — click a photo to enlarge it."}
+          </p>
+        </div>
+        <LightboxGallery images={archiveImages} label={lang === "fr" ? "Photo GEN3RVTO" : "GEN3RVTO photo"} />
       </section>
 
       {/* ===== PRESS ===== */}
@@ -72,7 +73,7 @@ export function GaleriePageContent() {
                 <Image src="/images/gen3rvto-leather.jpg" alt="Portrait presse GEN3RVTO" fill sizes="(max-width: 760px) 100vw, 50vw" className="object-cover grayscale" />
               </div>
               <div>
-                <span className="text-[7px] tracking-[2px] text-brand font-extrabold">PORTRAIT · 2026</span>
+                <span className="text-[10px] tracking-[2px] text-brand font-extrabold">PORTRAIT · 2026</span>
                 <h3 className="font-display uppercase font-normal text-[30px] md:text-[35px] leading-none my-[18px]">
                   {lang === "fr" ? "GEN3RVTO, une vision née à Cotonou" : "GEN3RVTO, a vision born in Cotonou"}
                 </h3>
@@ -88,19 +89,19 @@ export function GaleriePageContent() {
           <Reveal delay={90}>
             <div className="border-t border-[#bbb]">
               <article className="min-h-[120px] border-b border-[#bbb] grid grid-cols-[1fr_auto] content-center relative">
-                <span className="text-[7px] tracking-[2px] text-brand font-extrabold">RELEASE · JAN 2026</span>
+                <span className="text-[10px] tracking-[2px] text-brand font-extrabold">RELEASE · 2026</span>
                 <h3 className="font-display uppercase font-normal text-[21px] mt-[10px]">Kichta — {lang === "fr" ? "le premier chapitre" : "the first chapter"}</h3>
                 <ChevronRight className="col-start-2 row-span-2" />
               </article>
               <article className="min-h-[120px] border-b border-[#bbb] grid grid-cols-[1fr_auto] content-center relative">
-                <span className="text-[7px] tracking-[2px] text-brand font-extrabold">COMING · 2026</span>
-                <h3 className="font-display uppercase font-normal text-[21px] mt-[10px]">Flip Flap — {lang === "fr" ? "dernière sortie" : "latest release"}</h3>
+                <span className="text-[10px] tracking-[2px] text-brand font-extrabold">RELEASE · 2026</span>
+                <h3 className="font-display uppercase font-normal text-[21px] mt-[10px]">{latestRelease.title} — {lang === "fr" ? "dernière sortie" : "latest release"}</h3>
                 <ChevronRight className="col-start-2 row-span-2" />
               </article>
               <article className="min-h-[120px] border-b border-[#bbb] grid grid-cols-[1fr_auto] content-center relative">
-                <span className="text-[7px] tracking-[2px] text-brand font-extrabold">MEDIA</span>
+                <span className="text-[10px] tracking-[2px] text-brand font-extrabold">MEDIA</span>
                 <h3 className="font-display uppercase font-normal text-[21px] mt-[10px]">Press kit / EPK</h3>
-                <small className="absolute right-0 top-1/2 text-[7px] p-[6px] bg-[#111] text-white">{lang === "fr" ? "EN PRÉPARATION" : "IN PROGRESS"}</small>
+                <small className="absolute right-0 top-1/2 text-[10px] p-[6px] bg-[#111] text-white">{lang === "fr" ? "EN PRÉPARATION" : "IN PROGRESS"}</small>
               </article>
             </div>
           </Reveal>
@@ -122,13 +123,13 @@ export function GaleriePageContent() {
         <div className="grid md:grid-cols-2 gap-3">
           <Reveal as="figure" className="relative m-0 overflow-hidden bg-[#111] group h-[300px] md:h-[440px]">
             <Image
-              src={dibiImages[0]}
+              src="/images/gen3rvto-dibi-dobo.jpeg"
               alt="Dibi en session Dibitique"
               fill
               sizes="(max-width: 760px) 100vw, 50vw"
               className="object-cover grayscale transition duration-500 group-hover:grayscale-0 group-hover:scale-[1.025]"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 pt-[35px] px-[18px] pb-4 text-[8px] tracking-[2px] flex justify-between" style={{ background: "linear-gradient(transparent, #000c)" }}>
+            <figcaption className="absolute inset-x-0 bottom-0 pt-[35px] px-[18px] pb-4 text-[11px] tracking-[2px] flex justify-between" style={{ background: "linear-gradient(transparent, #000c)" }}>
               DIBITIQUE
               <span>SESSION</span>
             </figcaption>
@@ -136,7 +137,7 @@ export function GaleriePageContent() {
           <Reveal as="figure" delay={90} className="relative m-0 overflow-hidden bg-[#111] group h-[300px] md:h-[440px] grid place-items-center">
             <div className="px-8 text-center">
               <p className="font-display uppercase text-[clamp(28px,4vw,52px)] leading-[0.9] tracking-[-1px]">DIBI<span className="text-brand"> × </span>3KIP</p>
-              <p className="text-[9px] tracking-[3px] text-[#cfcfcf] mt-[18px]">LA DIBITIQUE · COTONOU</p>
+              <p className="text-[11px] tracking-[3px] text-[#cfcfcf] mt-[18px]">LA DIBITIQUE · COTONOU</p>
             </div>
           </Reveal>
         </div>

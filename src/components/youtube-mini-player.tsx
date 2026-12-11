@@ -9,9 +9,9 @@ type YTPlayer = {
   pauseVideo: () => void;
   mute: () => void;
   unMute: () => void;
+  isMuted?: () => boolean;
   getCurrentTime: () => number;
   getDuration: () => number;
-  seekTo: (s: number, a?: boolean) => void;
   destroy: () => void;
 };
 
@@ -24,13 +24,13 @@ declare global {
 
 let apiPromise: Promise<void> | null = null;
 function loadYouTubeApi(): Promise<void> {
-  if (typeof window === "undefined") return Promise.reject();
+  if (typeof window === "undefined") return Promise.reject(new Error("no window"));
   if (window.YT && window.YT.Player) return Promise.resolve();
   if (apiPromise) return apiPromise;
   apiPromise = new Promise<void>((resolve) => {
-    const prev = window.onYouTubeIframeAPIReady;
+    const previous = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => {
-      prev?.();
+      previous?.();
       resolve();
     };
     if (!document.getElementById("yt-iframe-api")) {
@@ -46,96 +46,112 @@ function loadYouTubeApi(): Promise<void> {
 export function YouTubeMiniPlayer({ tracks }: { tracks: { id: string; title: string }[] }) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YTPlayer | null>(null);
+  const indexRef = useRef(0);
+  const nextRef = useRef<() => void>(() => {});
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
+  const [hidden, setHidden] = useState(false);
   const { t } = useLang();
 
   const current = tracks[index];
 
-  const loadTrack = useCallback(
-    (i: number, autoplay = true) => {
-      const p = playerRef.current as any;
-      if (!p || typeof p.loadVideoById !== "function") return;
-      const t = tracks[i];
-      if (!t) return;
-      p.loadVideoById(t.id, 0);
-      if (autoplay) p.playVideo();
-    },
-    [tracks]
-  );
+  // L'API YouTube n'est chargée qu'au premier clic de l'utilisateur.
+  const ensurePlayer = useCallback(async (): Promise<YTPlayer | null> => {
+    if (playerRef.current) return playerRef.current;
+    try {
+      await loadYouTubeApi();
+    } catch {
+      return null;
+    }
+    if (!hostRef.current || !window.YT) return null;
+    const track = tracks[indexRef.current];
+    if (!track) return null;
 
-  const next = useCallback(() => {
-    const ni = (index + 1) % tracks.length;
-    setIndex(ni);
-    loadTrack(ni, true);
-  }, [index, tracks.length, loadTrack]);
+    const player = new window.YT.Player(hostRef.current, {
+      videoId: track.id,
+      playerVars: { autoplay: 0, mute: 1, controls: 0, modestbranding: 1, rel: 0, playsinline: 1 },
+      events: {
+        onReady: (event: any) => {
+          event.target.mute();
+          setReady(true);
+        },
+        onStateChange: (event: any) => {
+          const YT = window.YT;
+          setPlaying(event.data === YT.PlayerState.PLAYING);
+          if (event.data === YT.PlayerState.PLAYING) setMuted(event.target.isMuted?.() ?? true);
+          if (event.data === YT.PlayerState.ENDED) nextRef.current();
+        },
+      },
+    }) as unknown as YTPlayer;
+
+    playerRef.current = player;
+    return player;
+  }, [tracks]);
+
+  const loadTrack = useCallback((i: number, autoplay = true) => {
+    const player = playerRef.current;
+    const track = tracks[i];
+    if (!player || typeof player.loadVideoById !== "function" || !track) return;
+    player.loadVideoById(track.id, 0);
+    if (autoplay) player.playVideo();
+  }, [tracks]);
+
+  const next = useCallback(async () => {
+    if (tracks.length === 0) return;
+    const nextIndex = (indexRef.current + 1) % tracks.length;
+    indexRef.current = nextIndex;
+    setIndex(nextIndex);
+    await ensurePlayer();
+    loadTrack(nextIndex, true);
+  }, [tracks.length, ensurePlayer, loadTrack]);
 
   useEffect(() => {
-    let cancelled = false;
-    loadYouTubeApi().then(() => {
-      if (cancelled || !hostRef.current || !window.YT) return;
-      const player = new window.YT.Player(hostRef.current, {
-        videoId: current.id,
-        playerVars: { autoplay: 1, mute: 1, controls: 0, modestbranding: 1, rel: 0, playsinline: 1 },
-        events: {
-          onReady: (e: any) => {
-            e.target.mute();
-            e.target.playVideo();
-            setReady(true);
-            setPlaying(true);
-          },
-          onStateChange: (e: any) => {
-            const YT = window.YT;
-            setPlaying(e.data === YT.PlayerState.PLAYING);
-            if (e.data === YT.PlayerState.PLAYING) setMuted(e.target.isMuted?.() ?? true);
-            if (e.data === YT.PlayerState.ENDED) next();
-          },
-        },
-      });
-      playerRef.current = player;
-    });
-    return () => {
-      cancelled = true;
-      try {
-        playerRef.current?.destroy();
-      } catch {}
-      playerRef.current = null;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    nextRef.current = next;
+  }, [next]);
+
+  useEffect(() => () => {
+    try {
+      playerRef.current?.destroy();
+    } catch {}
+    playerRef.current = null;
   }, []);
 
   useEffect(() => {
     if (!ready) return;
-    const id = setInterval(() => {
-      const p = playerRef.current;
-      if (!p) return;
-      const d = p.getDuration();
-      if (d > 0) setProgress(p.getCurrentTime() / d);
+    const id = window.setInterval(() => {
+      const player = playerRef.current;
+      if (!player) return;
+      const duration = player.getDuration();
+      if (duration > 0) setProgress(player.getCurrentTime() / duration);
     }, 500);
-    return () => clearInterval(id);
+    return () => window.clearInterval(id);
   }, [ready]);
 
-  const togglePlay = () => {
-    const p = playerRef.current as any;
-    if (!p || typeof p.playVideo !== "function") return;
-    if (playing) p.pauseVideo();
-    else p.playVideo();
+  const togglePlay = async () => {
+    if (playing) {
+      playerRef.current?.pauseVideo();
+      return;
+    }
+    const player = await ensurePlayer();
+    player?.playVideo();
   };
 
   const toggleMute = () => {
-    const p = playerRef.current as any;
-    if (!p || typeof p.unMute !== "function") return;
+    const player = playerRef.current;
+    if (!player || typeof player.unMute !== "function") return;
     if (muted) {
-      p.unMute();
+      player.unMute();
       setMuted(false);
     } else {
-      p.mute();
+      player.mute();
       setMuted(true);
     }
   };
+
+  if (hidden) return null;
 
   return (
     <div className="fixed z-30 left-0 right-0 bottom-0 md:left-auto md:right-4 md:bottom-4 md:w-[340px] bg-[#0b0b0b]/95 backdrop-blur-md border border-[#222] md:rounded-xl overflow-hidden">
@@ -147,8 +163,8 @@ export function YouTubeMiniPlayer({ tracks }: { tracks: { id: string; title: str
           <span className={`w-[8px] h-[8px] rounded-full bg-brand ${playing && !muted ? "animate-pulse" : ""}`} />
         </span>
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="text-[7px] tracking-[2px] text-brand uppercase">{t.nowPlaying} · {index + 1}/{tracks.length}</p>
-          <p className="text-[12px] text-white truncate">{current.title}</p>
+          <p className="text-[10px] tracking-[2px] text-brand uppercase">{t.nowPlaying} · {index + 1}/{tracks.length}</p>
+          <p className="text-[12px] text-white truncate">{current?.title}</p>
         </div>
 
         <button onClick={togglePlay} aria-label={playing ? "Pause" : "Lecture"} className="shrink-0 w-9 h-9 grid place-items-center bg-white text-[#111] rounded-full hover:bg-brand hover:text-white transition-colors">
@@ -169,6 +185,10 @@ export function YouTubeMiniPlayer({ tracks }: { tracks: { id: string; title: str
           ) : (
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4z" /><path d="M16 8a4 4 0 0 1 0 8M18.5 5.5a8 8 0 0 1 0 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none" /></svg>
           )}
+        </button>
+
+        <button onClick={() => setHidden(true)} aria-label="Fermer le lecteur" className="shrink-0 w-9 h-9 grid place-items-center text-[#999] hover:text-white transition-colors">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
       </div>
       <div ref={hostRef} className="absolute w-0 h-0 overflow-hidden pointer-events-none opacity-0" aria-hidden="true" />

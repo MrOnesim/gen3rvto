@@ -1,25 +1,21 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import {
     ArrowDown,
     ArrowRight,
-    Camera,
-    Clapperboard,
     Play,
 } from "lucide-react";
-import { useLang } from "../lang";
+import type { Copy, Lang } from "@/lib/copy";
 import { Eyebrow, btnPrimary, displayH2 } from "../ui";
-import { FacebookIcon, InstagramIcon, TikTokIcon } from "../brands";
+import { FacebookIcon, InstagramIcon, SpotifyIcon, TikTokIcon, YouTubeIcon } from "../brands";
 import { Reveal } from "../reveal";
 import { latestRelease, social } from "../data";
 
-export function HomePageContent() {
-    const { t } = useLang();
+export function HomePageContent({ t, lang }: { t: Copy; lang: Lang }) {
+    const prefix = lang === "en" ? "/en" : "";
 
     return (
-        <main className="overflow-hidden">
+        <main id="main" className="overflow-hidden">
             {/* ===== HERO ===== */}
             <section
                 id="home"
@@ -54,7 +50,7 @@ export function HomePageContent() {
                             RVTO
                         </i>
                     </h1>
-                    <p className="text-[10px] tracking-[4px] text-[#aaa] font-bold">
+                    <p className="text-[12px] tracking-[4px] text-[#aaa] font-bold">
                         {t.heroSub}
                     </p>
                     <div className="mt-9 flex items-center gap-[35px]">
@@ -67,8 +63,8 @@ export function HomePageContent() {
                             <Play size={17} fill="currentColor" /> {t.listen}
                         </a>
                         <Link
-                            href="/musique"
-                            className="flex items-center gap-[10px] text-[9px] uppercase tracking-[1.5px] border-b border-[#777] py-[11px]"
+                            href={`${prefix}/musique`}
+                            className="flex items-center gap-[10px] text-[11px] uppercase tracking-[1.5px] border-b border-[#777] py-[11px]"
                         >
                             {t.latest}
                             <ArrowDown size={16} />
@@ -81,7 +77,7 @@ export function HomePageContent() {
                 </div>
 
                 <div className="hidden md:flex absolute z-[5] bottom-7 left-[4vw] flex-col items-center gap-[10px]">
-                    <span className="text-[7px] tracking-[3px] [writing-mode:vertical-rl]">
+                    <span className="text-[10px] tracking-[3px] [writing-mode:vertical-rl]">
                         SCROLL
                     </span>
                     <i className="h-10 w-px bg-[#777]" />
@@ -122,7 +118,7 @@ export function HomePageContent() {
                         aria-label="YouTube"
                         className="hover:text-brand"
                     >
-                        <Clapperboard size={18} />
+                        <YouTubeIcon size={17} />
                     </a>
                     <a
                         href={social.spotify}
@@ -131,7 +127,7 @@ export function HomePageContent() {
                         aria-label="Spotify"
                         className="hover:text-brand"
                     >
-                        <Camera size={17} />
+                        <SpotifyIcon size={17} />
                     </a>
                 </div>
             </section>
@@ -140,13 +136,13 @@ export function HomePageContent() {
             <section className="bg-[#0a0a0a] border-y border-[#222] px-5 md:px-[8vw] py-[22px] md:py-0 md:h-[112px] grid grid-cols-[1fr_auto] md:flex md:items-center md:justify-between gap-[22px]">
                 <div className="grid grid-cols-[auto_auto] gap-x-[13px] items-center">
                     <span className="row-span-3 w-[7px] h-[7px] rounded-full bg-brand shadow-[0_0_0_5px_#ef28281f]" />
-                    <p className="col-start-2 m-0 text-[8px] tracking-[2px] uppercase text-[#c9c9c9]">
+                    <p className="col-start-2 m-0 text-[11px] tracking-[2px] uppercase text-[#c9c9c9]">
                         {t.latest}
                     </p>
                     <strong className="col-start-2 font-display text-[22px] tracking-[1px]">
                         {latestRelease.title}
                     </strong>
-                    <small className="col-start-2 text-[8px] text-[#b3b3b3]">
+                    <small className="col-start-2 text-[11px] text-[#b3b3b3]">
                         OUT NOW
                     </small>
                 </div>
@@ -159,7 +155,7 @@ export function HomePageContent() {
                         className="font-display text-[15px] text-[#c9c9c9] hover:text-white"
                     >
                         Spotify
-                        <i className="not-italic text-[8px] ml-[6px] text-brand">
+                        <i className="not-italic text-[11px] ml-[6px] text-brand">
                             ↗
                         </i>
                     </a>
@@ -170,7 +166,7 @@ export function HomePageContent() {
                         className="font-display text-[15px] text-[#c9c9c9] hover:text-white"
                     >
                         Apple Music
-                        <i className="not-italic text-[8px] ml-[6px] text-brand">
+                        <i className="not-italic text-[11px] ml-[6px] text-brand">
                             ↗
                         </i>
                     </a>
@@ -182,7 +178,7 @@ export function HomePageContent() {
                             className="font-display text-[15px] text-[#c9c9c9] hover:text-white"
                         >
                             YouTube
-                            <i className="not-italic text-[8px] ml-[6px] text-brand">
+                            <i className="not-italic text-[11px] ml-[6px] text-brand">
                                 ↗
                             </i>
                         </a>
@@ -193,7 +189,7 @@ export function HomePageContent() {
                     href={latestRelease.spotify}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="col-start-2 row-start-1 md:col-auto md:row-auto flex items-center gap-[18px] text-[9px] tracking-[2px] border-b border-[#555] py-[10px] transition-colors hover:text-brand hover:border-brand"
+                    className="col-start-2 row-start-1 md:col-auto md:row-auto flex items-center gap-[18px] text-[11px] tracking-[2px] border-b border-[#555] py-[10px] transition-colors hover:text-brand hover:border-brand"
                 >
                     {t.listen}
                     <ArrowRight size={16} />
@@ -205,7 +201,7 @@ export function HomePageContent() {
                 id="about"
                 className="relative bg-[#080808] px-5 md:px-[8vw] py-[85px] md:py-[120px] grid md:grid-cols-[minmax(300px,42%)_1fr] gap-[65px] md:gap-[10vw] items-center"
             >
-                <div className="hidden md:flex absolute top-20 left-[3vw] gap-[10px] items-center text-[8px] text-[#9a9a9a] [writing-mode:vertical-rl]">
+                <div className="hidden md:flex absolute top-20 left-[3vw] gap-[10px] items-center text-[11px] text-[#9a9a9a] [writing-mode:vertical-rl]">
                     01
                     <span className="h-[45px] w-px bg-[#333]" />
                 </div>
@@ -219,7 +215,7 @@ export function HomePageContent() {
                         className="object-cover object-top grayscale"
                     />
                     <span className="absolute -z-10 inset-0 border border-white/[0.11] translate-x-[18px] translate-y-[18px]" />
-                    <span className="absolute bottom-5 -left-[29px] [writing-mode:vertical-rl] bg-brand px-[9px] py-[15px] text-[7px] tracking-[2px]">
+                    <span className="absolute bottom-5 -left-[29px] [writing-mode:vertical-rl] bg-brand px-[9px] py-[15px] text-[10px] tracking-[2px]">
                         COTONOU / BJ
                     </span>
                 </div>
@@ -237,8 +233,8 @@ export function HomePageContent() {
                             “{t.aboutQuote}”
                         </blockquote>
                         <Link
-                            href="/musique"
-                            className="inline-flex items-center gap-5 border border-[#555] px-5 py-[15px] text-[9px] tracking-[1.5px] uppercase transition-colors hover:border-brand hover:text-brand"
+                            href={`${prefix}/musique`}
+                            className="inline-flex items-center gap-5 border border-[#555] px-5 py-[15px] text-[11px] tracking-[1.5px] uppercase transition-colors hover:border-brand hover:text-brand"
                         >
                             {t.discover}
                             <ArrowRight size={17} />
@@ -269,9 +265,9 @@ export function HomePageContent() {
                         {t.values.map((v, i) => (
                             <span
                                 key={v}
-                                className="text-[10px] tracking-[2px] uppercase"
+                                className="text-[12px] tracking-[2px] uppercase"
                             >
-                                <b className="mr-[10px] text-[#5f0909] text-[8px]">
+                                <b className="mr-[10px] text-[#5f0909] text-[11px]">
                                     0{i + 1}
                                 </b>
                                 {v}

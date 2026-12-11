@@ -1,13 +1,27 @@
 import type { MetadataRoute } from "next";
+import { releases } from "@/components/data";
+import { CONTENT_UPDATED_AT, SITE_URL } from "@/lib/site";
 
-const BASE = "https://gen3rvto.com";
+const paths = [
+  { path: "", priority: 1, changeFrequency: "weekly" as const },
+  { path: "/musique", priority: 0.9, changeFrequency: "weekly" as const },
+  { path: "/galerie", priority: 0.8, changeFrequency: "monthly" as const },
+  { path: "/booking", priority: 0.8, changeFrequency: "monthly" as const },
+  ...releases.map((release) => ({
+    path: `/musique/${release.slug}`,
+    priority: 0.7,
+    changeFrequency: "monthly" as const,
+  })),
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return [
-    { url: BASE, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${BASE}/musique`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/galerie`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE}/booking`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-  ];
+  return paths.flatMap((route) => {
+    const fr = `${SITE_URL}${route.path}`;
+    const en = `${SITE_URL}/en${route.path}`;
+    const alternates = { languages: { fr, en } };
+    return [
+      { url: fr, lastModified: CONTENT_UPDATED_AT, changeFrequency: route.changeFrequency, priority: route.priority, alternates },
+      { url: en, lastModified: CONTENT_UPDATED_AT, changeFrequency: route.changeFrequency, priority: route.priority * 0.8, alternates },
+    ];
+  });
 }

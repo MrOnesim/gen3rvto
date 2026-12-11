@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
-const BASE = "https://gen3rvto.com";
+const BASE = SITE_URL;
 
 export default function robots(): MetadataRoute.Robots {
   return {

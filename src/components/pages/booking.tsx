@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CalendarDays, Check, Download, MapPin, MessageCircle, Send, Sparkles } from "lucide-react";
-import { useLang } from "../lang";
+import type { Copy, Lang } from "@/lib/copy";
 import { Eyebrow, btnPrimary } from "../ui";
 import { Reveal } from "../reveal";
 import { AppleMusicIcon, SpotifyIcon, YouTubeIcon } from "../brands";
@@ -12,12 +12,23 @@ type FormState = "idle" | "loading" | "success" | "error";
 
 const inputClass =
   "block w-full border-0 border-b border-[#383838] bg-transparent text-white py-[10px] outline-none resize-y focus:border-brand";
-const labelClass = "text-[8px] tracking-[1.4px] text-[#c9c9c9] uppercase";
+const labelClass = "text-[11px] tracking-[1.4px] text-[#c9c9c9] uppercase";
 
-export function BookingPageContent() {
-  const { t, lang } = useLang();
+export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
   const [bookingState, setBookingState] = useState<FormState>("idle");
   const [contactState, setContactState] = useState<FormState>("idle");
+
+  // Champ invisible pour piéger les bots (envoyé au serveur, jamais visible par les humains).
+  const honeypot = (
+    <input
+      type="text"
+      name="website"
+      tabIndex={-1}
+      autoComplete="off"
+      aria-hidden="true"
+      className="absolute left-[-9999px] opacity-0"
+    />
+  );
 
   async function submit(e: FormEvent<HTMLFormElement>, type: string, setState: (s: FormState) => void) {
     e.preventDefault();
@@ -38,7 +49,7 @@ export function BookingPageContent() {
   }
 
   return (
-    <main className="overflow-hidden">
+    <main id="main" className="overflow-hidden">
       {/* ===== EVENTS ===== */}
       <section id="events" className="bg-[#090909] px-5 md:px-[8vw] pt-[110px] md:pt-[150px] pb-[85px] md:pb-[120px]">
         <Reveal>
@@ -54,7 +65,7 @@ export function BookingPageContent() {
               <h3 className="m-0 mb-[7px] text-[15px] uppercase">{t.noEvents}</h3>
               <p className="text-[#b3b3b3] text-[12px] m-0">{t.eventBody}</p>
             </div>
-            <a href="#newsletter" className="text-[8px] tracking-[2px] flex gap-[12px]">
+            <a href="#newsletter" className="text-[11px] tracking-[2px] flex gap-[12px]">
               NEWSLETTER
               <ArrowRight size={16} />
             </a>
@@ -85,7 +96,7 @@ export function BookingPageContent() {
           <Eyebrow red className="justify-center md:justify-start">{t.shop}</Eyebrow>
           <h2 className="font-display uppercase font-normal text-[clamp(48px,6vw,92px)] leading-[0.95] tracking-[-2px] my-[25px_0_32px]">{t.shopTitle}</h2>
           <p className="text-[#a1a1a1] tracking-[1px]">{t.shopCta}</p>
-          <span className="inline-flex gap-[10px] items-center bg-[#111] text-white text-[8px] tracking-[1.5px] uppercase px-[17px] py-[13px] mt-[25px]">
+          <span className="inline-flex gap-[10px] items-center bg-[#111] text-white text-[11px] tracking-[1.5px] uppercase px-[17px] py-[13px] mt-[25px]">
             <Sparkles size={15} />
             {t.soon}
           </span>
@@ -113,13 +124,14 @@ export function BookingPageContent() {
               Cotonou, Bénin
             </span>
           </div>
-          <span className="inline-flex gap-[12px] items-center border-b border-[#555] py-[10px] text-[9px] tracking-[1.5px]">
+          <span className="inline-flex gap-[12px] items-center border-b border-[#555] py-[10px] text-[11px] tracking-[1.5px]">
             <Download className="w-4" />
             {t.bookingEpk}
           </span>
         </Reveal>
 
         <form className="bg-[#111] p-6 md:p-[42px]" onSubmit={(e) => submit(e, "booking", setBookingState)}>
+          {honeypot}
           <h3 className="uppercase font-display text-[28px] tracking-[1px] m-0 mb-[30px]">{lang === "fr" ? "Demande de booking" : "Booking request"}</h3>
           <div className="grid md:grid-cols-2 gap-[22px_18px]">
             <label className={labelClass}>{t.name}<input name="name" required className={inputClass} /></label>
@@ -133,8 +145,8 @@ export function BookingPageContent() {
             {bookingState === "loading" ? "…" : t.send}
             <Send size={16} />
           </button>
-          {bookingState === "success" && <p className="flex items-center gap-2 text-[10px] mt-[15px] text-[#60b879]"><Check className="w-[15px]" />{t.sent}</p>}
-          {bookingState === "error" && <p className="text-[10px] mt-[15px] text-[#ff5a5a]">{lang === "fr" ? "Une erreur est survenue. Réessayez." : "An error occurred. Try again."}</p>}
+          {bookingState === "success" && <p role="status" aria-live="polite" className="flex items-center gap-2 text-[12px] mt-[15px] text-[#60b879]"><Check className="w-[15px]" />{t.sent}</p>}
+          {bookingState === "error" && <p role="status" aria-live="polite" className="text-[12px] mt-[15px] text-[#ff5a5a]">{lang === "fr" ? "Une erreur est survenue. Réessayez." : "An error occurred. Try again."}</p>}
         </form>
       </section>
 
@@ -168,6 +180,7 @@ export function BookingPageContent() {
           <p className="text-[#b3b3b3] text-[13px] leading-[1.7]">{t.contactBody}</p>
         </Reveal>
         <form className="grid md:grid-cols-2 gap-[25px_18px]" onSubmit={(e) => submit(e, "contact", setContactState)}>
+          {honeypot}
           <label className={labelClass}>{t.name}<input name="name" required className={inputClass} /></label>
           <label className={labelClass}>{t.email}<input name="email" type="email" required className={inputClass} /></label>
           <label className={`${labelClass} md:col-span-2`}>{t.message}<textarea name="message" rows={3} required className={inputClass} /></label>
@@ -175,8 +188,8 @@ export function BookingPageContent() {
             {contactState === "loading" ? "…" : t.send}
             <ArrowRight />
           </button>
-          {contactState === "success" && <p className="md:col-span-2 flex items-center gap-2 text-[10px] text-[#60b879]"><Check className="w-[15px]" />{t.sent}</p>}
-          {contactState === "error" && <p className="md:col-span-2 text-[10px] text-[#ff5a5a]">{t.errSend}</p>}
+          {contactState === "success" && <p role="status" aria-live="polite" className="md:col-span-2 flex items-center gap-2 text-[12px] text-[#60b879]"><Check className="w-[15px]" />{t.sent}</p>}
+          {contactState === "error" && <p role="status" aria-live="polite" className="md:col-span-2 text-[12px] text-[#ff5a5a]">{t.errSend}</p>}
         </form>
       </section>
     </main>

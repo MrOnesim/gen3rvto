@@ -49,3 +49,38 @@ export function YouTubeIcon({ size = 18, className = "" }: IconProps) {
     </svg>
   );
 }
+
+export function DeezerIcon({ size = 18, className = "" }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <rect x="2" y="11" width="3" height="3" /><rect x="6" y="8" width="3" height="9" />
+      <rect x="10" y="5" width="3" height="15" /><rect x="14" y="8" width="3" height="9" />
+      <rect x="18" y="11" width="3" height="3" />
+    </svg>
+  );
+}
+
+export function BoomplayIcon({ size = 18, className = "" }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className={className} aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <path d="M8 6h5a3 3 0 0 1 0 6H8V6Zm0 6h6a3 3 0 0 1 0 6H8v-6Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function AudiomackIcon({ size = 18, className = "" }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 3 2 20h20L12 3Zm0 6.5L17.3 18H6.7L12 9.5Z" />
+    </svg>
+  );
+}
+
+export function SoundCloudIcon({ size = 18, className = "" }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M6.5 17H18a4 4 0 0 0 .5-7.96A6.5 6.5 0 0 0 6.2 10.3 3.5 3.5 0 0 0 6.5 17ZM3 11v6M6 12v5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+    </svg>
+  );
+}

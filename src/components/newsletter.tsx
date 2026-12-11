@@ -19,7 +19,12 @@ export function Newsletter() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.get("email"), locale: lang }),
+        body: JSON.stringify({
+          email: data.get("email"),
+          locale: lang,
+          website: data.get("website"),
+          consent: data.get("consent") === "on",
+        }),
       });
       setState(res.ok ? "success" : "error");
       if (res.ok) form.reset();
@@ -33,23 +38,39 @@ export function Newsletter() {
       <div className="grid grid-cols-[auto_1fr] gap-x-5 items-center">
         <Zap fill="currentColor" className="row-span-2 w-[34px] h-[34px]" />
         <h2 className="font-display text-[34px] md:text-[40px] uppercase m-0 tracking-[-1px]">{t.newsletter}</h2>
-        <p className="m-0 mt-1 text-[10px]">{t.newsletterBody}</p>
+        <p className="m-0 mt-1 text-[11px]">{t.newsletterBody}</p>
       </div>
       <div className="w-full md:w-auto">
-        <form onSubmit={submit} className="flex w-full md:w-[min(450px,42vw)] border-b border-white">
+        <form onSubmit={submit} className="w-full md:w-[min(450px,42vw)]">
           <input
-            name="email"
-            type="email"
-            required
-            placeholder={t.emailPlaceholder}
-            className="flex-1 bg-transparent border-0 text-white outline-none py-[13px] px-[2px] text-[12px] placeholder:text-[#ffd0d0]"
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute left-[-9999px] opacity-0"
           />
-          <button type="submit" disabled={state === "loading"} className="bg-white text-[#111] px-[18px] flex items-center gap-[10px] disabled:opacity-70">
-            {state === "success" ? <Check className="w-4" /> : <ArrowRight className="w-4" />}
-            <span className="text-[8px] uppercase tracking-[1px]">{state === "success" ? "OK" : t.subscribe}</span>
-          </button>
+          <div className="flex border-b border-white">
+            <input
+              name="email"
+              type="email"
+              required
+              placeholder={t.emailPlaceholder}
+              className="flex-1 bg-transparent border-0 text-white outline-none py-[13px] px-[2px] text-[12px] placeholder:text-[#ffd0d0]"
+            />
+            <button type="submit" disabled={state === "loading"} className="bg-white text-[#111] px-[18px] flex items-center gap-[10px] disabled:opacity-70">
+              {state === "success" ? <Check className="w-4" /> : <ArrowRight className="w-4" />}
+              <span className="text-[11px] uppercase tracking-[1px]">{state === "success" ? "OK" : t.subscribe}</span>
+            </button>
+          </div>
+          <label className="flex items-start gap-[10px] mt-3 text-[11px] leading-[1.5] text-white/90 cursor-pointer">
+            <input type="checkbox" name="consent" required className="mt-[3px] w-4 h-4 accent-[#5f0909]" />
+            <span>{t.consent}</span>
+          </label>
+          <p role="status" aria-live="polite" className={`mt-2 text-[11px] text-[#fff5f5] ${state === "error" || state === "success" ? "" : "sr-only"}`}>
+            {state === "error" ? t.errRetry : state === "success" ? t.newsletterConfirm : ""}
+          </p>
         </form>
-        {state === "error" && <small className="block text-right text-[#fff5f5] text-[9px] mt-2">{t.errRetry}</small>}
       </div>
     </section>
   );
