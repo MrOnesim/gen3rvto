@@ -57,7 +57,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
           alt=""
           fill
           priority={i === 0}
-          sizes="(max-width: 768px) 100vw, 55vw"
+          sizes={src === fixedHeroImage ? "(max-width: 768px) 170vw, 55vw" : "(max-width: 768px) 100vw, 55vw"}
           aria-hidden="true"
           className={`${src === fixedHeroImage ? "object-cover object-[60%_50%]" : "object-contain object-right"} grayscale contrast-[1.08] transition-opacity duration-[1400ms] ease-in-out md:hidden ${i === index ? "opacity-70" : "opacity-0"}`}
         />
