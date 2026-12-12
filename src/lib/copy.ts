@@ -61,8 +61,8 @@ export const copy: Record<Lang, Copy> = {
     booking: "09 / BOOKING", bookTitle: "Faisons du bruit, ensemble.", bookBody: "Festival, concert, média ou collaboration : présentez-nous votre projet.",
     bookingContact: "Coordonnées officielles à venir", bookingWhatsApp: "WhatsApp Booking", bookingEpk: "PRESS KIT / EPK · BIENTÔT",
     name: "Nom complet *", email: "E-mail *", org: "Organisation", city: "Ville / Pays", date: "Date de l'événement", message: "Parlez-nous du projet *", send: "Envoyer la demande", sent: "Demande envoyée. L'équipe revient vers vous.",
-    contactEyebrow: "10 / CONTACT", contactTitle: "Parlons-nous.", contactBody: "Média, label, collaboration ou simple message : écrivez à l'équipe.",
-    faqEyebrow: "11 / FAQ", faqTitle: "Questions fréquentes.", faqSub: "Tout ce qu'il faut savoir sur GEN3RVTO et 3KIP.",
+    contactEyebrow: "11 / CONTACT", contactTitle: "Parlons-nous.", contactBody: "Média, label, collaboration ou simple message : écrivez à l'équipe.",
+    faqEyebrow: "10 / FAQ", faqTitle: "Questions fréquentes.", faqSub: "Tout ce qu'il faut savoir sur GEN3RVTO et 3KIP.",
     faq: [
       { q: "Qui est GEN3RVTO ?", a: "Un artiste béninois basé à Cotonou, à la croisée de la trap, de la melo trap et de la drill." },
       { q: "Que signifie 3KIP ?", a: "Un mouvement fondé sur la loyauté, l'ambition et l'esprit d'équipe — bien plus qu'un collectif." },
@@ -111,8 +111,8 @@ export const copy: Record<Lang, Copy> = {
     booking: "09 / BOOKING", bookTitle: "Let's make noise, together.", bookBody: "Festival, concert, media or collaboration: tell us about your project.",
     bookingContact: "Official contact details coming soon", bookingWhatsApp: "WhatsApp Booking", bookingEpk: "PRESS KIT / EPK · SOON",
     name: "Full name *", email: "Email *", org: "Organization", city: "City / Country", date: "Event date", message: "Tell us about the project *", send: "Send request", sent: "Request sent. The team will get back to you.",
-    contactEyebrow: "10 / CONTACT", contactTitle: "Let's talk.", contactBody: "Media, label, collaboration or a simple message: reach the team.",
-    faqEyebrow: "11 / FAQ", faqTitle: "Frequently asked.", faqSub: "Everything you need to know about GEN3RVTO and 3KIP.",
+    contactEyebrow: "11 / CONTACT", contactTitle: "Let's talk.", contactBody: "Media, label, collaboration or a simple message: reach the team.",
+    faqEyebrow: "10 / FAQ", faqTitle: "Frequently asked.", faqSub: "Everything you need to know about GEN3RVTO and 3KIP.",
     faq: [
       { q: "Who is GEN3RVTO?", a: "A Beninese artist based in Cotonou, blending trap, melo trap and drill." },
       { q: "What does 3KIP mean?", a: "A movement built on loyalty, ambition and teamwork — far more than a collective." },

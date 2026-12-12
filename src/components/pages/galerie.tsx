@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { Copy, Lang } from "@/lib/copy";
 import { Eyebrow } from "../ui";
@@ -14,6 +15,8 @@ const figureClass = [
 ];
 
 export function GaleriePageContent({ t, lang }: { t: Copy; lang: Lang }) {
+  const prefix = lang === "en" ? "/en" : "";
+
   return (
     <main id="main" className="overflow-hidden">
       {/* ===== GALLERY ===== */}
@@ -88,20 +91,20 @@ export function GaleriePageContent({ t, lang }: { t: Copy; lang: Lang }) {
 
           <Reveal delay={90}>
             <div className="border-t border-[#bbb]">
-              <article className="min-h-[120px] border-b border-[#bbb] grid grid-cols-[1fr_auto] content-center relative">
+              <Link href={`${prefix}/musique/kichta`} aria-label={lang === "fr" ? "Découvrir Kichta" : "Discover Kichta"} className="min-h-[120px] border-b border-[#bbb] grid grid-cols-[1fr_auto] content-center relative group">
                 <span className="text-[10px] tracking-[2px] text-brand-ink font-extrabold">RELEASE · 2026</span>
                 <h3 className="font-display uppercase font-normal text-[21px] mt-[10px]">Kichta — {lang === "fr" ? "le premier chapitre" : "the first chapter"}</h3>
-                <ChevronRight className="col-start-2 row-span-2" />
-              </article>
-              <article className="min-h-[120px] border-b border-[#bbb] grid grid-cols-[1fr_auto] content-center relative">
+                <ChevronRight className="col-start-2 row-span-2 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link href={`${prefix}/musique/${latestRelease.slug}`} aria-label={lang === "fr" ? `Découvrir ${latestRelease.title}` : `Discover ${latestRelease.title}`} className="min-h-[120px] border-b border-[#bbb] grid grid-cols-[1fr_auto] content-center relative group">
                 <span className="text-[10px] tracking-[2px] text-brand-ink font-extrabold">RELEASE · 2026</span>
                 <h3 className="font-display uppercase font-normal text-[21px] mt-[10px]">{latestRelease.title} — {lang === "fr" ? "dernière sortie" : "latest release"}</h3>
-                <ChevronRight className="col-start-2 row-span-2" />
-              </article>
+                <ChevronRight className="col-start-2 row-span-2 transition-transform group-hover:translate-x-1" />
+              </Link>
               <article className="min-h-[120px] border-b border-[#bbb] grid grid-cols-[1fr_auto] content-center relative">
                 <span className="text-[10px] tracking-[2px] text-brand-ink font-extrabold">MEDIA</span>
                 <h3 className="font-display uppercase font-normal text-[21px] mt-[10px]">Press kit / EPK</h3>
-                <small className="absolute right-0 top-1/2 text-[10px] p-[6px] bg-[#111] text-white">{lang === "fr" ? "EN PRÉPARATION" : "IN PROGRESS"}</small>
+                <small className="col-start-2 row-span-2 self-center text-[10px] p-[6px] bg-[#111] text-white">{lang === "fr" ? "EN PRÉPARATION" : "IN PROGRESS"}</small>
               </article>
             </div>
           </Reveal>

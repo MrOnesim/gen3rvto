@@ -160,9 +160,9 @@ export function YouTubeMiniPlayer({ tracks }: { tracks: { id: string; title: str
         <div className="h-full bg-brand transition-[width] duration-500" style={{ width: `${Math.min(100, progress * 100)}%` }} />
       </div>
       <div className="flex items-center gap-[10px] px-3 py-[10px]">
-        <span className="relative shrink-0 w-9 h-9 rounded overflow-hidden bg-[#080808] grid place-items-center">
-          {current?.cover && <Image src={current.cover} alt="" fill sizes="36px" className="object-contain" />}
-          <span className={`w-[8px] h-[8px] rounded-full bg-brand shadow-[0_0_0_2px_#000] ${playing && !muted ? "animate-pulse" : ""}`} />
+        <span className="relative shrink-0 w-10 h-10 rounded overflow-hidden bg-[#080808] border border-white/15 grid place-items-center">
+          {current?.cover && <Image src={current.cover} alt="" fill sizes="40px" className="object-cover brightness-110" />}
+          <span className={`absolute bottom-0 right-0 w-[7px] h-[7px] rounded-full bg-brand shadow-[0_0_0_2px_#000] ${playing && !muted ? "animate-pulse" : ""}`} />
         </span>
         <div className="min-w-0 flex-1 leading-tight">
           <p className="truncate text-[10px] tracking-[1px] text-brand uppercase">{playing || ready ? t.nowPlaying : t.playerReady} · {index + 1}/{tracks.length}</p>

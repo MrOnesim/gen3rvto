@@ -56,6 +56,9 @@ export function AnalyticsConsentBanner() {
           left: 24px;
           right: 24px;
           max-width: 620px;
+          max-height: calc(100svh - 32px);
+          box-sizing: border-box;
+          overflow-y: auto;
           margin: 0 auto;
           z-index: 9999;
           background: #ffffff;
@@ -140,6 +143,18 @@ export function AnalyticsConsentBanner() {
           font-size: 11px;
           color: #666666;
           text-align: center;
+        }
+        @media (max-width: 480px) {
+          .banner {
+            left: 12px;
+            right: 12px;
+            bottom: calc(16px + env(safe-area-inset-bottom));
+            padding: 18px 16px;
+          }
+          .btn {
+            min-width: 120px;
+            padding: 12px 14px;
+          }
         }
       `}</style>
 

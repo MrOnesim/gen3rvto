@@ -62,7 +62,7 @@ export const releases: Release[] = [
     slug: "ville-aka-boy",
     title: "VILLE AKA BOY",
     date: "AIFTÉ ft. GEN3RVTO",
-    cover: "/images/covers/Ville-AKA-boy-en%20feat-avec-AIFT%C3%89.jpeg",
+    cover: "/images/covers/Ville-AKA-boy.jpeg",
     tone: "silver",
     status: "FEAT",
     spotify: "https://open.spotify.com/track/7zfveLBglN6cZJa44c790q",

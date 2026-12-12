@@ -117,7 +117,7 @@ export function HomePageContent({ t, lang }: { t: Copy; lang: Lang }) {
                             “{t.aboutQuote}”
                         </blockquote>
                         <Link
-                            href={`${prefix}/musique`}
+                            href={`${prefix}/galerie#press`}
                             className="inline-flex items-center gap-5 border border-[#555] px-5 py-[15px] text-[11px] tracking-[1.5px] uppercase transition-colors hover:border-brand hover:text-brand"
                         >
                             {t.discover}

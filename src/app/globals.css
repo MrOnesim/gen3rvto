@@ -93,7 +93,7 @@
 
 /* Admin styles */
 .admin-error { padding: 40px; color: var(--brand); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.admin-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
 .kpi-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-decoration: none; transition: border-color 0.2s, transform 0.2s; display: block; }
 .kpi-card:hover { border-color: var(--brand); transform: translateY(-2px); }
 .kpi-value { font-size: 36px; font-weight: 700; color: var(--text); line-height: 1.2; }

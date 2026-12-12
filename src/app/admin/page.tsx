@@ -92,7 +92,7 @@ export default async function AdminDashboard() {
         <p style={{ margin: 0, color: "var(--muted)" }}>Aperçu des {DAYS} derniers jours</p>
       </div>
 
-      <div className="grid">
+      <div className="admin-dashboard-grid">
         {kpi("Visiteurs uniques", totalVisitors[0]?.count ?? 0, "/admin/visitors")}
         {kpi("Pages vues", totalPageViews[0]?.count ?? 0, "/admin/analytics")}
         {kpi("Sessions", totalSessions[0]?.count ?? 0)}

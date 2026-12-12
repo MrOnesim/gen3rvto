@@ -136,7 +136,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
         3KIP
       </div>
 
-      <div className="absolute z-[5] bottom-7 right-6 md:right-[4vw] flex items-center gap-3">
+      <div className="absolute z-[5] bottom-[calc(92px+env(safe-area-inset-bottom))] left-6 md:bottom-7 md:left-[4vw] flex items-center gap-3">
         <button
           type="button"
           onClick={() => changeSlide(-1)}

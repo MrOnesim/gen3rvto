@@ -6,7 +6,6 @@ import "./globals.css";
 import { LangProvider } from "@/components/lang";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { WhatsappFab } from "@/components/whatsapp-fab";
 import { YouTubeMiniPlayer } from "@/components/youtube-mini-player";
 import { AnalyticsConsentBanner } from "@/components/analytics-consent";
 import { videos } from "@/components/data";
@@ -32,7 +31,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');if(location.pathname.startsWith('/en'))document.documentElement.lang='en';" }} />
         <a
@@ -45,7 +44,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           {children}
           <Footer />
-          <WhatsappFab />
           {videos.length > 0 && (
             <YouTubeMiniPlayer tracks={videos.map((v) => ({ id: v.youtubeId, title: v.title, cover: v.cover }))} />
           )}
