@@ -62,7 +62,7 @@ export function Header() {
         <Logo href={lang === "en" ? "/en" : "/"} />
 
         <nav
-          className="hidden md:flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.06] p-1"
+          className="hidden md:flex items-center gap-1 rounded-md border border-white/15 bg-[#111111] p-1"
           aria-label="Navigation principale"
         >
           {navLinks.map((item) => (
@@ -74,7 +74,7 @@ export function Header() {
               className={`rounded-[3px] px-[14px] py-[9px] text-[11px] font-bold tracking-[1.4px] uppercase transition-colors ${
                 item.active
                   ? "bg-brand text-white hover:bg-brand-surface"
-                  : "bg-[#101010] text-bone hover:bg-white/15 hover:text-white"
+                  : "bg-[#1c1c1c] text-bone hover:bg-[#2b2b2b] hover:text-white"
               }`}
             >
               {item.label}
@@ -98,7 +98,7 @@ export function Header() {
               className={`w-full max-w-[320px] rounded-md border px-5 py-3 text-center font-display text-[22px] tracking-[1px] uppercase transition-colors ${
                 item.active
                   ? "border-brand bg-brand text-white"
-                  : "border-white/10 bg-white/[0.06] text-bone hover:bg-white/15 hover:text-white"
+                  : "border-white/15 bg-[#1c1c1c] text-bone hover:bg-[#2b2b2b] hover:text-white"
               }`}
             >
               {item.label}
@@ -111,7 +111,7 @@ export function Header() {
             type="button"
             onClick={toggle}
             aria-label={lang === "fr" ? "Passer en anglais" : "Passer en français"}
-            className="inline-flex items-center gap-[6px] rounded-[3px] border border-white/15 bg-white/[0.06] px-[14px] py-[9px] text-[11px] font-bold tracking-[1px] transition-colors hover:border-brand hover:bg-white/10"
+            className="inline-flex items-center gap-[6px] rounded-[3px] border border-white/15 bg-[#1c1c1c] px-[14px] py-[9px] text-[11px] font-bold tracking-[1px] transition-colors hover:border-brand hover:bg-[#2b2b2b]"
           >
             <span className={lang === "fr" ? "text-brand" : "text-muted"}>FR</span>
             <span className="text-[#555]">/</span>
