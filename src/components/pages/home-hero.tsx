@@ -15,6 +15,8 @@ const heroImages = [
   "/images/hero-images/IMG_0198.jpeg",
   "/images/hero-images/gen3rvto-hero.jpg",
 ];
+const fixedHeroImage = "/images/hero-images/gen3rvto-hero.jpg";
+const sideHeroImages = heroImages.filter((src) => src !== fixedHeroImage);
 
 export function HomeHero({ lang }: { lang: Lang }) {
   const [index, setIndex] = useState(0);
@@ -39,6 +41,15 @@ export function HomeHero({ lang }: { lang: Lang }) {
       className="relative min-h-[720px] h-[min(900px,100svh)] overflow-hidden bg-[#080808]"
       aria-label="GEN3RVTO — dernières sorties"
     >
+      <Image
+        src={fixedHeroImage}
+        alt=""
+        fill
+        priority
+        sizes="(max-width: 768px) 0px, 55vw"
+        aria-hidden="true"
+        className="hidden object-contain object-left grayscale contrast-[1.08] opacity-70 md:block"
+      />
       {heroImages.map((src, i) => (
         <Image
           key={src}
@@ -48,7 +59,18 @@ export function HomeHero({ lang }: { lang: Lang }) {
           priority={i === 0}
           sizes="(max-width: 768px) 100vw, 55vw"
           aria-hidden="true"
-          className={`object-contain object-right grayscale contrast-[1.08] transition-opacity duration-[1400ms] ease-in-out ${i === index ? "opacity-70" : "opacity-0"}`}
+          className={`object-contain object-right grayscale contrast-[1.08] transition-opacity duration-[1400ms] ease-in-out md:hidden ${i === index ? "opacity-70" : "opacity-0"}`}
+        />
+      ))}
+      {sideHeroImages.map((src, i) => (
+        <Image
+          key={`side-${src}`}
+          src={src}
+          alt=""
+          fill
+          sizes="(max-width: 768px) 0px, 55vw"
+          aria-hidden="true"
+          className={`hidden object-contain object-right grayscale contrast-[1.08] transition-opacity duration-[1400ms] ease-in-out md:block ${i === index % sideHeroImages.length ? "opacity-70" : "opacity-0"}`}
         />
       ))}
       <div
