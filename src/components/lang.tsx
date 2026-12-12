@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { copy, type Copy, type Lang } from "@/lib/copy";
 
@@ -13,31 +13,17 @@ const LangContext = createContext<LangCtx | null>(null);
 export function LangProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const isEn = pathname === "/en" || pathname.startsWith("/en/");
-  // L'URL fait foi sur /en ; ailleurs on respecte la préférence enregistrée.
-  const [preferredLang, setPreferredLang] = useState<Lang>("fr");
-  const lang: Lang = isEn ? "en" : preferredLang;
+  // L'URL fait toujours foi : /en* => anglais, tout le reste => français.
+  // Cela évite d'afficher une navigation anglaise sur une page française
+  // après une simple visite sur /en (préférence mémorisée incohérente).
+  const lang: Lang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "fr";
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  useEffect(() => {
-    if (isEn) {
-      window.localStorage.setItem("gen3rvto-lang", "en");
-      return;
-    }
-    const stored = window.localStorage.getItem("gen3rvto-lang");
-    if (stored === "fr" || stored === "en") {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- préférence stockée, appliquée après montage
-      setPreferredLang(stored);
-    }
-  }, [isEn]);
-
   const toggle = () => {
     const next: Lang = lang === "fr" ? "en" : "fr";
-    window.localStorage.setItem("gen3rvto-lang", next);
-    setPreferredLang(next);
     const target = next === "en"
       ? `/en${pathname === "/" ? "" : pathname}`
       : pathname.replace(/^\/en/, "") || "/";
