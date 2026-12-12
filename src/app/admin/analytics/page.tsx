@@ -11,6 +11,10 @@ const RANGES = [
 
 type RangeKey = typeof RANGES[number]["label"];
 
+function getRangeStart(days: number) {
+  return new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+}
+
 export default async function AdminAnalyticsPage({
   searchParams,
 }: {
@@ -18,7 +22,7 @@ export default async function AdminAnalyticsPage({
 }) {
   const { range = "30 jours" } = await searchParams;
   const selectedRange = RANGES.find(r => r.label === range) || RANGES[1];
-  const since = new Date(Date.now() - selectedRange.days * 24 * 60 * 60 * 1000);
+  const since = getRangeStart(selectedRange.days);
 
   if (!db) {
     return <div className="admin-error">Base de données non configurée.</div>;
@@ -258,7 +262,7 @@ export default async function AdminAnalyticsPage({
       </div>
 
       <section className="section">
-        <div className="section-header"><h2 className="section-title">Systèmes d'exploitation</h2></div>
+        <div className="section-header"><h2 className="section-title">Systèmes d&apos;exploitation</h2></div>
         <div className="table-wrapper">
           <table>
             <thead><tr><th>OS</th><th style={{ textAlign: "right" }}>Vues</th></tr></thead>

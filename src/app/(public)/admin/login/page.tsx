@@ -163,7 +163,7 @@ function AdminLoginForm() {
           color: "var(--muted)",
           textAlign: "center",
         }}>
-          Seuls les e-mails autorisés peuvent accéder à l'administration.
+          Seuls les e-mails autorisés peuvent accéder à l&apos;administration.
         </p>
       </div>
     </main>
