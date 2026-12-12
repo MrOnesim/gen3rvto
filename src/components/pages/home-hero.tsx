@@ -48,7 +48,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
         priority
         sizes="(max-width: 768px) 0px, 55vw"
         aria-hidden="true"
-        className="hidden object-cover object-center grayscale contrast-[1.08] opacity-70 md:block"
+        className="hidden object-cover object-[center_20%] grayscale contrast-[1.08] opacity-70 md:block"
       />
       {heroImages.map((src, i) => (
         <Image
