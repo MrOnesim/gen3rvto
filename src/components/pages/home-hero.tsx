@@ -62,17 +62,21 @@ export function HomeHero({ lang }: { lang: Lang }) {
           className={`object-contain object-right grayscale contrast-[1.08] transition-opacity duration-[1400ms] ease-in-out md:hidden ${i === index ? "opacity-70" : "opacity-0"}`}
         />
       ))}
-      {sideHeroImages.map((src, i) => (
-        <Image
-          key={`side-${src}`}
-          src={src}
-          alt=""
-          fill
-          sizes="(max-width: 768px) 0px, 55vw"
-          aria-hidden="true"
-          className={`hidden object-contain object-right grayscale contrast-[1.08] transition-opacity duration-[1400ms] ease-in-out md:block ${i === index % sideHeroImages.length ? "opacity-70" : "opacity-0"}`}
-        />
-      ))}
+      <div
+        aria-hidden="true"
+        className="absolute right-[8vw] top-[15%] bottom-[15%] z-[1] hidden w-[clamp(210px,25vw,390px)] overflow-hidden border border-white/20 bg-[#050505] md:block"
+      >
+        {sideHeroImages.map((src, i) => (
+          <Image
+            key={`side-${src}`}
+            src={src}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 0px, 25vw"
+            className={`object-contain grayscale contrast-[1.08] transition-opacity duration-[1400ms] ease-in-out ${i === index % sideHeroImages.length ? "opacity-100" : "opacity-0"}`}
+          />
+        ))}
+      </div>
       <div
         className="absolute inset-0"
         style={{
