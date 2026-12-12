@@ -55,21 +55,26 @@ export function Header() {
         style={{ width: `${progress}%` }}
       />
       <header
-        className={`sticky top-0 left-0 z-50 flex h-[72px] w-full items-center justify-between border-b border-white/10 bg-ink/90 px-5 backdrop-blur-md transition-shadow md:h-[92px] md:px-[4.3vw] ${
+        className={`sticky top-0 left-0 z-50 flex h-[72px] w-full items-center justify-between border-b border-white/10 bg-ink px-5 backdrop-blur-md transition-shadow md:h-[92px] md:px-[4.3vw] ${
           scrolled ? "shadow-[0_10px_30px_#0009]" : ""
         }`}
       >
         <Logo href={lang === "en" ? "/en" : "/"} />
 
-        <nav className="hidden md:flex items-center gap-[2.2vw]" aria-label="Navigation principale">
+        <nav
+          className="hidden md:flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.06] p-1"
+          aria-label="Navigation principale"
+        >
           {navLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setMenu(false)}
               aria-current={item.active ? "page" : undefined}
-              className={`text-[11px] font-bold tracking-[1.4px] uppercase transition-colors hover:text-brand ${
-                item.active ? "text-brand underline decoration-brand decoration-1 underline-offset-[6px]" : ""
+              className={`rounded-[3px] px-[14px] py-[9px] text-[11px] font-bold tracking-[1.4px] uppercase transition-colors ${
+                item.active
+                  ? "bg-brand text-white hover:bg-brand-surface"
+                  : "bg-[#101010] text-bone hover:bg-white/15 hover:text-white"
               }`}
             >
               {item.label}
@@ -80,7 +85,7 @@ export function Header() {
         <nav
           id="mobile-navigation"
           className={menu
-            ? "md:hidden fixed inset-0 top-[72px] z-40 flex flex-col items-center justify-center gap-7 bg-ink/95 backdrop-blur-md"
+            ? "md:hidden fixed inset-0 top-[72px] z-40 flex flex-col items-center justify-center gap-3 bg-ink px-6 backdrop-blur-md"
             : "hidden"}
           aria-label="Navigation mobile"
         >
@@ -90,7 +95,11 @@ export function Header() {
               href={item.href}
               onClick={() => setMenu(false)}
               aria-current={item.active ? "page" : undefined}
-              className={`font-display text-[27px] tracking-[1px] uppercase ${item.active ? "text-brand" : ""}`}
+              className={`w-full max-w-[320px] rounded-md border px-5 py-3 text-center font-display text-[22px] tracking-[1px] uppercase transition-colors ${
+                item.active
+                  ? "border-brand bg-brand text-white"
+                  : "border-white/10 bg-white/[0.06] text-bone hover:bg-white/15 hover:text-white"
+              }`}
             >
               {item.label}
             </Link>
@@ -102,7 +111,7 @@ export function Header() {
             type="button"
             onClick={toggle}
             aria-label={lang === "fr" ? "Passer en anglais" : "Passer en français"}
-            className="inline-flex items-center gap-[6px] border border-[#777] px-[14px] py-[9px] text-[11px] font-bold tracking-[1px] transition-colors hover:border-brand"
+            className="inline-flex items-center gap-[6px] rounded-[3px] border border-white/15 bg-white/[0.06] px-[14px] py-[9px] text-[11px] font-bold tracking-[1px] transition-colors hover:border-brand hover:bg-white/10"
           >
             <span className={lang === "fr" ? "text-brand" : "text-muted"}>FR</span>
             <span className="text-[#555]">/</span>
