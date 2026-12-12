@@ -9,8 +9,8 @@ import { YouTubeEmbed } from "../youtube-embed";
 
 function CoverArt({ title, cover }: { title: string; cover: string }) {
   return (
-    <div className="relative aspect-square overflow-hidden bg-[#111]">
-      <Image src={cover} alt={`Pochette de ${title}`} fill sizes="(max-width: 800px) 90vw, 28vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+    <div className="relative aspect-square overflow-hidden bg-[#080808] transition-colors group-hover:bg-[#111]">
+      <Image src={cover} alt={`Pochette de ${title}`} fill sizes="(max-width: 800px) 90vw, 28vw" className="object-contain" />
     </div>
   );
 }

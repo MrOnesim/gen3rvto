@@ -18,8 +18,8 @@ export function ReleasePageContent({ release, lang }: { release: Release; lang: 
       </Link>
 
       <div className="grid md:grid-cols-2 gap-10 md:gap-[6vw] items-start mt-12">
-        <div className="relative aspect-square overflow-hidden bg-[#111]">
-          <Image src={release.cover} alt={`Pochette de ${release.title}`} fill sizes="(max-width: 800px) 90vw, 45vw" className="object-cover" />
+        <div className="relative aspect-square overflow-hidden bg-[#080808]">
+          <Image src={release.cover} alt={`Pochette de ${release.title}`} fill sizes="(max-width: 800px) 90vw, 45vw" className="object-contain" />
         </div>
 
         <div>

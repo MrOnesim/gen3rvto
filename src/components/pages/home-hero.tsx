@@ -46,9 +46,9 @@ export function HomeHero({ lang }: { lang: Lang }) {
           alt=""
           fill
           priority={i === 0}
-          sizes="100vw"
+          sizes="(max-width: 768px) 100vw, 55vw"
           aria-hidden="true"
-          className={`object-cover object-[center_30%] grayscale contrast-[1.08] transition-opacity duration-[1400ms] ease-in-out ${i === index ? "opacity-70" : "opacity-0"}`}
+          className={`object-contain object-right grayscale contrast-[1.08] transition-opacity duration-[1400ms] ease-in-out ${i === index ? "opacity-70" : "opacity-0"}`}
         />
       ))}
       <div
@@ -76,7 +76,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
         </p>
 
         <div className="mt-8 md:mt-10 flex items-center gap-4 md:gap-5">
-          <div className="relative w-[68px] h-[68px] md:w-[82px] md:h-[82px] shrink-0 overflow-hidden border border-white/25 shadow-[0_8px_35px_#0008]">
+          <div className="relative w-[68px] h-[68px] md:w-[82px] md:h-[82px] shrink-0 overflow-hidden border border-white/25 bg-[#080808] shadow-[0_8px_35px_#0008]">
             {releases.map((item, i) => (
               <Image
                 key={item.slug}
@@ -84,7 +84,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
                 alt=""
                 fill
                 sizes="82px"
-                className={`object-cover transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
+                className={`object-contain transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
               />
             ))}
           </div>
