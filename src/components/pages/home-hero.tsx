@@ -38,7 +38,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
   return (
     <section
       id="home"
-      className="relative min-h-[720px] h-[min(900px,100svh)] overflow-hidden bg-[#080808]"
+      className="relative min-h-[560px] h-[min(760px,calc(100svh-72px))] overflow-hidden bg-[#080808] md:min-h-[640px] md:h-[min(900px,calc(100svh-92px))]"
       aria-label="GEN3RVTO — dernières sorties"
     >
       <Image
