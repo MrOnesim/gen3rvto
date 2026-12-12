@@ -1,23 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import type { Copy, Lang } from "@/lib/copy";
 import { Eyebrow, btnPrimary } from "../ui";
-import { latestRelease, platformLinks, platformIcons, releaseTone, releases, videos, type Release } from "../data";
+import { latestRelease, platformLinks, platformIcons, releases, videos } from "../data";
 import { Reveal } from "../reveal";
 import { YouTubeEmbed } from "../youtube-embed";
 
-function CoverArt({ title, i, tone }: { title: string; i: number; tone: Release["tone"] }) {
-  const conf = releaseTone[tone];
+function CoverArt({ title, cover }: { title: string; cover: string }) {
   return (
-    <div className={`relative aspect-square overflow-hidden p-[25px] flex flex-col items-center justify-center ${conf.text}`} style={conf.style}>
-      <span className="absolute inset-[8%] border border-white/40 rotate-[8deg]" />
-      {tone === "red" && <span className="absolute w-[37%] h-[82%] rounded-full bg-[#090909] shadow-[0_0_45px_#000]" />}
-      <span className="absolute top-4 left-4 text-[11px] z-[1]">0{i + 1}</span>
-      <b className={`font-display italic text-[clamp(36px,5vw,76px)] tracking-[-2px] z-[1] ${tone === "dark" ? "text-transparent" : ""}`} style={tone === "dark" ? { WebkitTextStroke: "1px #bbb" } : undefined}>
-        {title}
-      </b>
-      <small className="text-[10px] tracking-[5px] z-[1]">GEN3RVTO</small>
-      <i className="absolute right-4 bottom-[14px] font-display text-[15px] text-brand not-italic z-[1]">3KIP</i>
+    <div className="relative aspect-square overflow-hidden bg-[#111]">
+      <Image src={cover} alt={`Pochette de ${title}`} fill sizes="(max-width: 800px) 90vw, 28vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
     </div>
   );
 }
@@ -65,9 +58,7 @@ export function MusiquePageContent({ t, lang }: { t: Copy; lang: Lang }) {
           {releases.map((r, i) => (
             <Reveal as="article" key={r.title} delay={i * 90} className="relative">
               <Link href={`${prefix}/musique/${r.slug}`} aria-label={`${r.title} — détails`} className="block overflow-hidden group">
-                <div className="transition-transform duration-500 group-hover:scale-[1.03]">
-                  <CoverArt title={r.title} i={i} tone={r.tone} />
-                </div>
+                <CoverArt title={r.title} cover={r.cover} />
               </Link>
               {i === 0 && (
                 <span className="pointer-events-none absolute right-3 top-3 z-[3] bg-brand-surface px-[10px] py-[5px] text-[10px] font-bold tracking-[1.5px] text-white uppercase">

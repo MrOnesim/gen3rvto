@@ -5,6 +5,7 @@ export type Release = {
   slug: string;
   title: string;
   date: string;
+  cover: string;
   tone: "silver" | "red" | "dark";
   status: string;
   spotify: string;
@@ -17,6 +18,7 @@ export const releases: Release[] = [
     slug: "habibi-princes-de-la-ville",
     title: "Habibi / Princes de la ville",
     date: "FEAT. Cml Blazing & Zulzo · 2026",
+    cover: "/images/covers/Habibi-princes-de-la-ville.jpeg",
     tone: "silver",
     status: "OUT NOW",
     spotify: "https://open.spotify.com/track/7nh50kzl2p1OUzx8onxdSU",
@@ -27,6 +29,7 @@ export const releases: Release[] = [
     slug: "flip-flap",
     title: "FLIP FLAP",
     date: "SINGLE · 2026",
+    cover: "/images/covers/Flip-flap.jpeg",
     tone: "red",
     status: "OUT NOW",
     spotify: "https://open.spotify.com/track/5JYxhuPatEgskofFAtAlPd",
@@ -37,6 +40,7 @@ export const releases: Release[] = [
     slug: "kichta",
     title: "KICHTA",
     date: "SINGLE · 2026",
+    cover: "/images/covers/Kichta.jpeg",
     tone: "silver",
     status: "OUT NOW",
     spotify: "https://open.spotify.com/track/4VtpBu0OAx0ERx2KRQQ0kM",
@@ -47,6 +51,7 @@ export const releases: Release[] = [
     slug: "jsl3kip-1",
     title: "JSL3KIP 1",
     date: "SINGLE · 2026",
+    cover: "/images/covers/JSL3KIP-1.jpeg",
     tone: "dark",
     status: "OUT NOW",
     spotify: "https://open.spotify.com/track/4avHOd6uLgXhNPy3Le9E8p",
@@ -57,6 +62,7 @@ export const releases: Release[] = [
     slug: "ville-aka-boy",
     title: "VILLE AKA BOY",
     date: "AIFTÉ ft. GEN3RVTO",
+    cover: "/images/covers/Ville-AKA-boy-en%20feat-avec-AIFT%C3%89.jpeg",
     tone: "silver",
     status: "FEAT",
     spotify: "https://open.spotify.com/track/7zfveLBglN6cZJa44c790q",
@@ -86,7 +92,7 @@ export const social = {
   facebook: "https://www.facebook.com/share/1DricQWsoV/",
 };
 
-export type Video = { title: string; youtubeId: string };
+export type Video = { title: string; youtubeId: string; cover: string };
 
 export function youtubeId(url?: string): string | undefined {
   return url?.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/)?.[1];
@@ -94,7 +100,7 @@ export function youtubeId(url?: string): string | undefined {
 
 // Source unique : les vidéos découlent des sorties, plus de double saisi d'IDs.
 export const videos: Video[] = releases
-  .map((release) => ({ title: release.title, youtubeId: youtubeId(release.youtube) }))
+  .map((release) => ({ title: release.title, youtubeId: youtubeId(release.youtube), cover: release.cover }))
   .filter((video): video is Video => Boolean(video.youtubeId));
 
 export const platformLinks: Record<string, string> = {

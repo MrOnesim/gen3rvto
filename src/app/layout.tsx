@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Footer />
           <WhatsappFab />
           {videos.length > 0 && (
-            <YouTubeMiniPlayer tracks={videos.map((v) => ({ id: v.youtubeId, title: v.title }))} />
+            <YouTubeMiniPlayer tracks={videos.map((v) => ({ id: v.youtubeId, title: v.title, cover: v.cover }))} />
           )}
           <AnalyticsConsentBanner />
         </LangProvider>

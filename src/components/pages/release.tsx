@@ -1,15 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Play } from "lucide-react";
 import type { Lang } from "@/lib/copy";
 import { btnPrimary } from "../ui";
-import { releaseTone, youtubeId, type Release } from "../data";
+import { youtubeId, type Release } from "../data";
 import { YouTubeEmbed } from "../youtube-embed";
 
 export function ReleasePageContent({ release, lang }: { release: Release; lang: Lang }) {
   const back = lang === "fr" ? "Toutes les sorties" : "All releases";
   const listen = lang === "fr" ? "Écouter" : "Listen";
   const videoLabel = lang === "fr" ? "Clip officiel" : "Official video";
-  const conf = releaseTone[release.tone];
 
   return (
     <main id="main" className="bg-ink px-5 md:px-[8vw] pt-[110px] md:pt-[150px] pb-[85px] md:pb-[120px]">
@@ -18,10 +18,8 @@ export function ReleasePageContent({ release, lang }: { release: Release; lang: 
       </Link>
 
       <div className="grid md:grid-cols-2 gap-10 md:gap-[6vw] items-start mt-12">
-        <div className="relative aspect-square overflow-hidden p-[25px] flex flex-col items-center justify-center" style={conf.style}>
-          <span className={`font-display italic text-[clamp(34px,6vw,80px)] tracking-[-2px] z-[1] ${conf.text}`}>{release.title}</span>
-          <small className={`text-[10px] tracking-[5px] z-[1] ${conf.text}`}>GEN3RVTO</small>
-          <i className="absolute right-5 bottom-4 font-display text-[16px] text-brand not-italic z-[1]">3KIP</i>
+        <div className="relative aspect-square overflow-hidden bg-[#111]">
+          <Image src={release.cover} alt={`Pochette de ${release.title}`} fill sizes="(max-width: 800px) 90vw, 45vw" className="object-cover" />
         </div>
 
         <div>

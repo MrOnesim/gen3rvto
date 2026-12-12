@@ -1,136 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-    ArrowDown,
     ArrowRight,
-    Play,
 } from "lucide-react";
 import type { Copy, Lang } from "@/lib/copy";
 import { Eyebrow, btnPrimary, displayH2 } from "../ui";
-import { FacebookIcon, InstagramIcon, SpotifyIcon, TikTokIcon, YouTubeIcon } from "../brands";
 import { Reveal } from "../reveal";
-import { latestRelease, social } from "../data";
+import { latestRelease } from "../data";
+import { HomeHero } from "./home-hero";
 
 export function HomePageContent({ t, lang }: { t: Copy; lang: Lang }) {
     const prefix = lang === "en" ? "/en" : "";
 
     return (
         <main id="main" className="overflow-hidden">
-            {/* ===== HERO ===== */}
-            <section
-                id="home"
-                className="relative h-[min(900px,100vh)] min-h-[700px] bg-[#080808]"
-            >
-                <Image
-                    src="/images/gen3rvto-hero.jpg"
-                    alt="GEN3RVTO, artiste rap béninois"
-                    fill
-                    priority
-                    sizes="100vw"
-                    className="object-cover object-[center_22%] grayscale contrast-[1.12] brightness-[0.68]"
-                />
-                <div
-                    className="absolute inset-0"
-                    style={{
-                        background:
-                            "linear-gradient(90deg, #050505 2%, #050505cc 27%, #05050580 58%, transparent 88%), linear-gradient(0deg, #050505 0%, transparent 27%)",
-                    }}
-                />
-                <div className="absolute inset-0 z-[2] opacity-[0.16] noise" />
-
-                <div className="absolute z-[4] left-6 md:left-[9.2vw] top-[48%] md:top-1/2 -translate-y-[44%]">
-                    <Eyebrow line>{t.heroTag}</Eyebrow>
-                    <h1 className="font-display font-black uppercase text-[clamp(72px,12vw,190px)] leading-[0.7] tracking-[-6px] my-[30px] md:my-[38px_0_30px]">
-                        GEN3
-                        <br />
-                        <i
-                            className="not-italic text-transparent ml-10 md:ml-[8vw]"
-                            style={{ WebkitTextStroke: "2px #eee", textShadow: "0 4px 30px #0009" }}
-                        >
-                            RVTO
-                        </i>
-                    </h1>
-                    <p className="text-[12px] tracking-[4px] text-[#aaa] font-bold">
-                        {t.heroSub}
-                    </p>
-                    <div className="mt-9 flex items-center gap-[35px]">
-                        <a
-                            href={latestRelease.spotify}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={btnPrimary}
-                        >
-                            <Play size={17} fill="currentColor" /> {t.listen}
-                        </a>
-                        <Link
-                            href={`${prefix}/musique`}
-                            className="flex items-center gap-[10px] text-[11px] uppercase tracking-[1.5px] border-b border-[#777] py-[11px]"
-                        >
-                            {t.latest}
-                            <ArrowDown size={16} />
-                        </Link>
-                    </div>
-                </div>
-
-                <div aria-hidden="true" className="absolute z-[3] right-[2vw] bottom-5 font-display text-[20vw] tracking-[-1vw] text-white/[0.03] leading-none pointer-events-none select-none">
-                    3KIP
-                </div>
-
-                <div className="hidden md:flex absolute z-[5] bottom-7 left-[4vw] flex-col items-center gap-[10px]">
-                    <span className="text-[10px] tracking-[3px] [writing-mode:vertical-rl]">
-                        SCROLL
-                    </span>
-                    <i className="h-10 w-px bg-[#777]" />
-                </div>
-
-                <div className="hidden md:flex absolute z-[5] right-[3.2vw] top-1/2 -translate-y-1/2 flex-col gap-[20px]">
-                    <a
-                        href={social.instagram}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Instagram"
-                        className="hover:text-brand"
-                    >
-                        <InstagramIcon size={17} />
-                    </a>
-                    <a
-                        href={social.tiktok}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="TikTok"
-                        className="hover:text-brand"
-                    >
-                        <TikTokIcon size={17} />
-                    </a>
-                    <a
-                        href={social.facebook}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Facebook"
-                        className="hover:text-brand"
-                    >
-                        <FacebookIcon size={17} />
-                    </a>
-                    <a
-                        href={social.youtube}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="YouTube"
-                        className="hover:text-brand"
-                    >
-                        <YouTubeIcon size={17} />
-                    </a>
-                    <a
-                        href={social.spotify}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Spotify"
-                        className="hover:text-brand"
-                    >
-                        <SpotifyIcon size={17} />
-                    </a>
-                </div>
-            </section>
+            <HomeHero lang={lang} />
 
             {/* ===== LATEST RELEASE BAR ===== */}
             <section className="bg-[#0a0a0a] border-y border-[#222] px-5 md:px-[8vw] py-[22px] md:py-0 md:h-[112px] grid grid-cols-[1fr_auto] md:flex md:items-center md:justify-between gap-[22px]">
