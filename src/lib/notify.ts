@@ -2,7 +2,7 @@ import { SITE_URL } from "./site";
 
 type Mail = { subject: string; text: string };
 
-async function sendMail({ subject, text }: Mail): Promise<void> {
+export async function sendMail({ subject, text }: Mail): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.NOTIFICATION_EMAIL;
   if (!apiKey || !to) return; // Optionnel : sans config, on stocke quand même la demande.

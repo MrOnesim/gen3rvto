@@ -1,3 +1,5 @@
+export const runtime = "nodejs";
+
 import { and, eq, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { newsletterSubscribers } from "@/db/schema";

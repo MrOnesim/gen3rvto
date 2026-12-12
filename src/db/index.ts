@@ -1,5 +1,6 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
+import * as schema from "./schema";
 
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -22,4 +23,4 @@ if (globalForDb.__arenaNextJsPostgresqlPool === undefined) {
   globalForDb.__arenaNextJsPostgresqlPool = pool;
 }
 
-export const db = pool ? drizzle(pool) : null;
+export const db = pool ? drizzle(pool, { schema }) : null;

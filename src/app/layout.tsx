@@ -8,6 +8,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { WhatsappFab } from "@/components/whatsapp-fab";
 import { YouTubeMiniPlayer } from "@/components/youtube-mini-player";
+import { AnalyticsConsentBanner } from "@/components/analytics-consent";
 import { videos } from "@/components/data";
 import { SITE_URL } from "@/lib/site";
 
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {videos.length > 0 && (
             <YouTubeMiniPlayer tracks={videos.map((v) => ({ id: v.youtubeId, title: v.title }))} />
           )}
+          <AnalyticsConsentBanner />
         </LangProvider>
         <Analytics />
         <SpeedInsights />

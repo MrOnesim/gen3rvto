@@ -7,6 +7,7 @@ import { Logo } from "./ui";
 import { Newsletter } from "./newsletter";
 import { AppleMusicIcon, FacebookIcon, InstagramIcon, SpotifyIcon, TikTokIcon, YouTubeIcon } from "./brands";
 import { social } from "./data";
+import { ConsentPreferencesLink } from "./consent-preferences-link";
 
 const linkClass = "flex items-center gap-[10px] text-[11px] tracking-[1px] text-[#cfcfcf] hover:text-white transition-colors";
 
@@ -74,7 +75,10 @@ export function Footer() {
         <div className="border-t border-[#222] mt-[55px] pt-[22px] flex flex-wrap justify-between items-center gap-[15px] text-[10px] text-[#9a9a9a] tracking-[1.2px]">
           <span>{t.footerCopyright}</span>
           <strong className="text-[#b3b3b3] order-3 w-full md:w-auto md:order-none">{t.footerSlogan}</strong>
-          <Link href="#main">{t.footerBackTop}</Link>
+          <div className="flex flex-wrap items-center gap-[18px]">
+            <ConsentPreferencesLink />
+            <Link href="#main">{t.footerBackTop}</Link>
+          </div>
         </div>
       </footer>
     </>

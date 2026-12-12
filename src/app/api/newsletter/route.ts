@@ -1,3 +1,5 @@
+export const runtime = "nodejs";
+
 import { randomUUID } from "node:crypto";
 import { db } from "@/db";
 import { newsletterSubscribers } from "@/db/schema";
