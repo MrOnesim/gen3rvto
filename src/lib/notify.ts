@@ -25,11 +25,30 @@ export async function sendMail({ subject, text }: Mail): Promise<void> {
   }
 }
 
-export function notifyInquiry(details: Record<string, string | null>): Promise<void> {
+/**
+ * Notifications des formulaires via CallMeBot (WhatsApp).
+ * Nécessite CALLMEBOT_APIKEY et, optionnellement, WHATSAPP_NOTIFICATION_NUMBER.
+ */
+export async function notifyInquiry(details: Record<string, string | null>): Promise<void> {
+  const apiKey = process.env.CALLMEBOT_APIKEY;
+  if (!apiKey) return; // Sans clé, la demande reste enregistrée en base.
+
+  const phone = process.env.WHATSAPP_NOTIFICATION_NUMBER ?? "22997257629";
   const lines = Object.entries(details)
     .filter(([, value]) => Boolean(value))
-    .map(([key, value]) => `${key}: ${value}`);
-  return sendMail({ subject: "Nouvelle demande — GEN3RVTO", text: lines.join("\n") });
+    .map(([key, value]) => `• ${key}: ${value}`);
+  const text = `*NOUVELLE DEMANDE — GEN3RVTO*\n\n${lines.join("\n")}`;
+
+  const params = new URLSearchParams({ phone, text, apikey: apiKey });
+
+  try {
+    const response = await fetch(`https://api.callmebot.com/whatsapp.php?${params.toString()}`, {
+      cache: "no-store",
+    });
+    if (!response.ok) console.error("WhatsApp notification failed:", response.status);
+  } catch (error) {
+    console.error("WhatsApp notification error:", error);
+  }
 }
 
 export function sendConfirmationEmail(email: string, token: string, locale: "fr" | "en"): Promise<void> {
