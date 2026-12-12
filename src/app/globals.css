@@ -57,6 +57,16 @@
   }
 }
 
+/* Le lecteur musical reste fixe : on réserve de la place pour ne jamais masquer la fin du contenu. */
+#main {
+  padding-bottom: 88px;
+}
+@media (min-width: 768px) {
+  #main {
+    padding-bottom: 36px;
+  }
+}
+
 /* Le contenu est visible par défaut : l'animation n'est activée que si le JS est disponible. */
 .js .reveal {
   opacity: 0;
