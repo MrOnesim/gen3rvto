@@ -145,8 +145,8 @@ export function HomeHero({ lang }: { lang: Lang }) {
         >
           <ArrowLeft size={17} />
         </button>
-        <span className="min-w-[48px] text-center text-[10px] tracking-[2px] text-[#ccc]" aria-live="polite">
-          0{index + 1} / 0{releases.length}
+        <span className="sr-only" aria-live="polite">
+          {release.title}
         </span>
         <button
           type="button"

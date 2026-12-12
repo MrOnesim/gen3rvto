@@ -169,7 +169,7 @@ export function YouTubeMiniPlayer({ tracks }: { tracks: { id: string; title: str
               <span className={`absolute bottom-0 right-0 w-[7px] h-[7px] rounded-full bg-brand shadow-[0_0_0_2px_#000] ${playing && !muted ? "animate-pulse" : ""}`} />
             </span>
             <div className="min-w-0 flex-1 leading-tight">
-              <p className="truncate text-[10px] tracking-[1px] text-brand uppercase">{playing || ready ? t.nowPlaying : t.playerReady} · {index + 1}/{tracks.length}</p>
+              <p className="truncate text-[10px] tracking-[1px] text-brand uppercase">{playing || ready ? t.nowPlaying : t.playerReady}</p>
               <p className="text-[12px] text-white truncate">{current?.title}</p>
             </div>
 

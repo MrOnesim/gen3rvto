@@ -65,9 +65,8 @@ export function BookingPageContent({ t, lang }: { t: Copy; lang: Lang }) {
       <section id="events" className="bg-[#090909] px-5 md:px-[8vw] pt-[110px] md:pt-[150px] pb-[85px] md:pb-[120px]">
         <Reveal>
           <div className="mb-[55px]">
-            <Eyebrow red>{t.events}</Eyebrow>
-            <h2 className="font-display uppercase font-normal text-[clamp(48px,6vw,92px)] leading-[0.95] tracking-[-2px] mt-[18px]">
-              {t.events.split("/")[1] || t.events}
+            <h2 className="font-display uppercase font-normal text-[clamp(48px,6vw,92px)] leading-[0.95] tracking-[-2px]">
+              {t.events}
             </h2>
           </div>
           <div className="border-y border-[#2b2b2b] p-[35px_10px] md:p-[35px_30px] flex flex-col md:flex-row md:items-center gap-[25px]">

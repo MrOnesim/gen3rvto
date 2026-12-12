@@ -85,11 +85,6 @@ export function HomePageContent({ t, lang }: { t: Copy; lang: Lang }) {
                 id="about"
                 className="relative bg-[#080808] px-5 md:px-[8vw] py-[85px] md:py-[120px] grid md:grid-cols-[minmax(300px,42%)_1fr] gap-[65px] md:gap-[10vw] items-center"
             >
-                <div className="hidden md:flex absolute top-20 left-[3vw] gap-[10px] items-center text-[11px] text-[#9a9a9a] [writing-mode:vertical-rl]">
-                    01
-                    <span className="h-[45px] w-px bg-[#333]" />
-                </div>
-
                 <div className="relative h-[520px] md:h-[670px]">
                     <Image
                         src="/images/gen3rvto-studio.jpg"
@@ -144,14 +139,11 @@ export function HomePageContent({ t, lang }: { t: Copy; lang: Lang }) {
                         {t.movementBody}
                     </p>
                     <div className="flex justify-center gap-5 md:gap-[60px] mt-[50px]">
-                        {t.values.map((v, i) => (
+                        {t.values.map((v) => (
                             <span
                                 key={v}
                                 className="text-[12px] tracking-[2px] uppercase"
                             >
-                                <b className="mr-[10px] text-[#5f0909] text-[11px]">
-                                    0{i + 1}
-                                </b>
                                 {v}
                             </span>
                         ))}

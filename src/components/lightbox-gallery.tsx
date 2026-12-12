@@ -86,7 +86,6 @@ export function LightboxGallery({ images, label }: { images: string[]; label: st
           >
             <ChevronRight />
           </button>
-          <span className="absolute bottom-5 text-[11px] tracking-[2px] text-[#bbb]">{active + 1} / {images.length}</span>
         </div>
       )}
     </>
